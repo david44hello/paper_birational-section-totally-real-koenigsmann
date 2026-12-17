@@ -1,7 +1,8 @@
 # Birational Section and Koenigsmann Conjectures Proved over Every Totally Real Number Field
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Release:** `v1` (December 17, 2026)  
+**Zenodo Concept DOI:** [10.5281/zenodo.25320654](https://doi.org/10.5281/zenodo.25320654)
 
 This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Birational Section and Koenigsmann Conjectures Proved over Every Totally Real Number Field*.
 
