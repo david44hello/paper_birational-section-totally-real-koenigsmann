@@ -1,0 +1,57 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Theorem A	19-24		NOT-FORMALIZED	Not formalized: absolute Galois groups of function fields of curves, their sections and decomposition groups of valuations are beyond Lean's library. Its proof from Theorem C is not formalized.
+Theorem B	26		NOT-FORMALIZED	Not formalized: the isomorphism of absolute Galois groups and Galois theory of henselian valued fields are beyond Lean's library. The step of its proof that a divisible value group allows no ramification is a row below.
+Theorem C, existence of the place	28; 540		NOT-FORMALIZED	Not formalized: the existence of the place rests on Sections 2-9 (p-adically closed fields, potential automorphy, Shimura curves, abelian varieties). Its uniqueness, the divisibility of its value group and its henselianity are rows below.
+Theorem C, henselianity of the place	28; 540	SectionConjecture.thmC_henselian_of_restriction	PROVED	If F is in L in characteristic zero and restriction G_L -> G_F is injective, the valuation ring of every F-place of L is a henselian local ring. The place is supplied; its existence is not formalized.
+Theorem C, power-class surjectivity	542	SectionConjecture.thmC_power_classes	PROVED	If F is in L in characteristic zero and restriction G_L -> G_F is an isomorphism, then for every n > 0 every y in L^x is a constant times an n-th power (power-class surjectivity, not the full Kummer isomorphism).
+Theorem C, divisibility of the value group	542	SectionConjecture.thmC_divisible_of_restriction	PROVED	Under the hypothesis of Theorem C (restriction G_L -> G_F an isomorphism, characteristic zero), every value of a given F-place of L is divisible by every n > 0.
+Theorem C, divisibility, from power-class surjectivity	542	SectionConjecture.thmC_divisible	PROVED-GIVEN	PROVED GIVEN power-class surjectivity F^x/F^xn -> L^x/L^xn (the binder hK), which the row above derives from the hypothesis of Theorem C.
+Theorem C, uniqueness of the place	542	SectionConjecture.thmC_uniqueness_of_restriction	PROVED	For a totally real number field F in L with restriction G_L -> G_F an isomorphism, any two F-places of L with values in F and infinity agree at every element. The places are supplied; their existence is not formalized.
+Theorem C, uniqueness, from power-class surjectivity	542	SectionConjecture.thmC_uniqueness	PROVED-GIVEN	PROVED GIVEN surjectivity of F^x/F^x2 -> L^x/L^x2 (the binder hsq) and a nonsquare in F (for totally real F, -1).
+Section 2.1, p-adically closed fields	56-58		NOT-FORMALIZED	Not formalized: elementary equivalence, p-adically closed fields and local class field theory are beyond Lean's library.
+Lemma 2.1	60		NOT-FORMALIZED	Not formalized: absolute Galois groups of p-adic fields with their inertia and tame quotients. The order computation of its proof is the next row.
+Lemma 2.1, order of p modulo p^m - 1	62	SectionConjecture.lemma_2_1_order	PROVED	For a prime p and m >= 2 the order of p in Z/(p^m - 1) is m.
+Proposition 2.2	66-70		NOT-FORMALIZED	Not formalized: Artin-Schreier, Chebotarev density and Uchida's theorem are not in Lean's library.
+Lemma 2.3	80-88		NOT-FORMALIZED	Not formalized: ultrapowers of local fields, places from ultralimits and etale fundamental groups.
+Lemma 3.1	96		NOT-FORMALIZED	Not formalized: principally polarized abelian surfaces, quaternionic multiplication and complex multiplication. Its explicit algebra is in the rows below.
+Lemma 3.1, the quaternion order	99-103; 118	SectionConjecture.lemma_3_1_quaternion	PROVED	In (2,-3)_Q with mu = 2j_B + ij_B: i^2 = 2, j_B^2 = -3, ij_B = -j_Bi, i anticommutes with mu, the involution a -> mu^-1 a* mu fixes i, mu^2 = -6, j_B = (2 - i)mu/2, and the sign change of i sends j_B to 3j_B + 2ij_B.
+Section 3.1, the marking curve and the Mestre class	118-127		NOT-FORMALIZED	Not formalized: the Klein four cover, Brauer kernels of conics and quaternion residues of function fields.
+Section 3.1, the residue values	128-133	SectionConjecture.sec3_1_residue_arithmetic	PROVED	The square-class arithmetic of the residues: (-32)^-1 ~ -2, -(-54)/(-6) ~ -1, -6(-16/27) ~ 2, 2(-1) ~ -2, -2(-6)(-3) ~ -1 in Q^x/Q^x2. The residue formula itself is not formalized.
+Section 3.2, the interpolant a	137	SectionConjecture.sec3_2_interpolant_exists	PROVED	There is a in Q[u] with the two congruences.
+Section 3.2, the norm identity	139-142	SectionConjecture.sec3_2_norm_identity	PROVED	z^2 - 2y^2 = t^2 + 16 for t, z of (3) and a nonzero.
+Section 3.2, the obstruction	142	SectionConjecture.sec3_2_obstruction	PROVED	With j = -(t^2+16)/27 the obstruction is (2(t^2+16)/9, 2t^2), and 2 = (2 + sqrt 2)(2 - sqrt 2). The splitting of the quaternion algebra is not formalized.
+Section 3.2, the values at 0 and b	143-149	SectionConjecture.sec3_2_values	PROVED	For every a with the congruences: (a,y,t,z)(0) = (4,0,0,4), (a,y,t,z)(b) = (-b/2, 9/4, 13b/8, 9b/8), (13b/8)^2 + 16 = -2187/64 = (9b/8)^2 - 2(9/4)^2, j(0) = -16/27, j(b) = j(-b) = 81/64.
+Section 3.2, the pole at 1	149	SectionConjecture.sec3_2_pole	PROVED	a(1) = 0, a'(1) = 1, a has a simple zero at 1 and 16 + 2y(1)^2 - a(1)^2 is nonzero, so t has a simple pole; the numerator of j is nonzero at 1 and a^2 has a zero of order two, so j has a pole of order two.
+Section 3.3, the sextic and the descent	153-160		NOT-FORMALIZED	Not formalized: genus-two curves, their Jacobians, Neron models and the descent datum.
+Section 3.3, the cubic discriminants	200	SectionConjecture.sec3_3_cubic_discr	PROVED	disc F_-24 = 2^14 3^3 and disc F_-19 = 13824^2 (Mathlib's Polynomial.discr).
+Section 3.3, the elliptic invariants	171	SectionConjecture.sec3_3_j_invariants	PROVED	256(B^2 - 3AC)^3/(A^2 disc F) is 1728(1399 -/+ 988 sqrt 2) for F_-24 and its reversed cubic, and -96^3 for both F_-19 and its reversed cubic. That these are the CM invariants and the isogeny are not formalized.
+Section 3.4, the first comparison	175	SectionConjecture.sec3_4_first_comparison	PROVED	For j = -16/27, s = 4 sqrt 2/3, v = 0: G = -4 times the homogenization of F_-24(X^2) with the variables interchanged.
+Section 3.4, the invariant theory	177-193		NOT-FORMALIZED	Not formalized: SL_2-invariance of U, I, J and Igusa's criterion (no invariant theory of binary forms in Lean's library). The normalization check is the next row.
+Section 3.4, the normalization check	193	SectionConjecture.sec3_4_normalization	PROVED	For a_0 = a_6 = 1, a_3^2 = 1/10: U = 0, R = (0,0,3/5,0,0), I and J nonzero.
+Section 3.4, the invariants of G	195-199	SectionConjecture.sec3_4_G_invariants	PROVED	On s^2 = x, v^2 = 9x - 32: U = (1152/5)(6 - x) and R = (192/25)(12 + 22s + 3x, v(s - 3), x - 12, v(-s - 3), 12 - 22s + 3x).
+Section 3.4, the discriminant of F(X^2)	200	SectionConjecture.sec3_4_even_discr	PROVED	For a cubic F = AZ^3 + BZ^2 + CZ + D: Delta(F(X^2)) = -64AD(disc F)^2 (Mathlib's Polynomial.discr).
+Section 3.4, the discriminant of G	200	SectionConjecture.sec3_4_G_discr	PROVED	On s^2 = x, v^2 = 9x - 32 with leading coefficient -4 + 3s nonzero: Delta(G) = 2^39 3^12 x^3. Mathlib's Polynomial.discr is the discriminant of a polynomial, so the binary-form value at s = 4/3 (either sign of v, v^2 = -16, affine degree five) is not formalized; both printed specializations lie on the chart.
+Section 3.4, the discriminants at 81/64	210	SectionConjecture.sec3_4_discr_comparison	PROVED	Delta(G) = -2^24 3^27 and Delta(G') = -2^44 3^12, with ratio (27/16)^5.
+Section 3.4, the comparison at 81/64	202-210	SectionConjecture.sec3_4_comparison_81_64	PROVED	U = 3132 and 1856 with ratio 27/16; the displayed coordinates of R(G)/lambda and R(G') after division by 32/75; both give I = 1320240 and J = -249675200. The conclusion of geometric equivalence uses Igusa's criterion, not formalized.
+Lemma 4.1	214-223		NOT-FORMALIZED	Not formalized: semistable reduction, Neron models and abelian schemes.
+Section 4.1	227		NOT-FORMALIZED	Not formalized: reduction of CM elliptic curves.
+Lemma 4.2 and the specialization of inertia	231-239		NOT-FORMALIZED	Not formalized: Shimura curves, local monodromy and specialization of inertia.
+Section 4.3, the choice of primes	243-248		NOT-FORMALIZED	Not formalized: Chebotarev density.
+Section 4.3, the substitution h	249-255	SectionConjecture.sec4_3_substitution	PROVED	h(b) = b, h(-b) = -b, and at each finite input y with y^2 + 19 and 1 + c(y^2 + 19) nonzero the value h(y) is affine in alpha with nonzero slope. The value alpha/c at infinity and weak approximation are not formalized.
+Lemma 5.1, Section 5.1, Lemma 5.2	268-304		NOT-FORMALIZED	Not formalized: Tate modules, p-adic Hodge theory and Dirichlet's unit theorem in this form.
+Section 5.2, the Frobenius inversion	308	SectionConjecture.sec5_2_frobenius_inverts	PROVED	If the eigenvalue ratio has order three and q = -1 mod 3, the q-th power inverts it and does not fix it. The local Galois representation is not formalized.
+Proposition 5.3	314-322		NOT-FORMALIZED	Not formalized: potential automorphy [BLGGT] and Hilbert modular forms.
+Proposition 6.1 and Section 6.3	326-388		NOT-FORMALIZED	Not formalized: Shimura curves [Ca], Faltings' theorems and Tate's theorem.
+Lemma 7.1	392-394		NOT-FORMALIZED	Not formalized: abelian varieties and complex tori.
+Lemma 7.2	408		NOT-FORMALIZED	Not formalized: endomorphism algebras of abelian varieties. The interpolation step of its proof is the next row.
+Lemma 7.2, Z_p[pi] = Z_p^2	421-423	SectionConjecture.lemma_7_2_interpolation	PROVED	Over a local ring R, if one coordinate of pi in R x R is a unit and the other is not, then R[pi] = R x R.
+Section 7.2	429-445		NOT-FORMALIZED	Not formalized: Hilbert schemes, rigidity and Chevalley's theorem for abelian schemes.
+Proposition 8.1	449-478		NOT-FORMALIZED	Not formalized: Serre-Tate theory, p-divisible groups and formal GAGA.
+Section 9.1, the classes c_n and the local formula (16)	484-508		NOT-FORMALIZED	Not formalized: corestriction in Galois cohomology and Kummer classes of absolute Galois groups.
+Section 9.1, the Minkowski bound	510	SectionConjecture.sec9_1_minkowski_bound	PROVED	(2/pi) sqrt 19 < 3.
+Section 9.1, 2 is inert	510	SectionConjecture.sec9_1_two_inert	PROVED	X^2 - X + 5 has no root modulo 2. The step from this to inertness is not formalized.
+Section 9.1, one representative of all c_n	510-515	SectionConjecture.sec9_1_common_representative	PROVED-GIVEN	PROVED GIVEN the valuation data of Section 9.1 (compatible classes, congruences on split primes to a finitely supported vector, anti-invariance elsewhere): one z in K^x represents every c_n.
+Section 9.1, local exactness	517		NOT-FORMALIZED	Not formalized: the intersection of the n-th powers in a nonarchimedean local field.
+Section 9.2, simultaneous rationality	521-536	SectionConjecture.sec9_2_simultaneous_rationality	PROVED-GIVEN	PROVED GIVEN equation (17), whose derivation (Sections 2-9.1) is not formalized: either every coordinate is infinity, or one xi in F gives every coordinate.
+Theorem B, no ramification	544	SectionConjecture.thmB_no_ramification	PROVED	A divisible subgroup of a torsion-free abelian group, of which every element has a positive multiple in it, is the whole group.
+Lean-only witness		SectionConjecture.fplace_exists	LEAN-ONLY	Not counted: the identity place shows that the structure FPlace can be built.

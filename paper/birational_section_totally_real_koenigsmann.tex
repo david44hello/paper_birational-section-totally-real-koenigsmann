@@ -1,0 +1,735 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Birational Section and Koenigsmann Conjectures Proved over Every Totally Real Number Field},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\stmtname}{}
+\newtheorem*{stmtplain}{\stmtname}
+\theoremstyle{remark}
+\newtheorem*{stmtremark}{\stmtname}
+\newenvironment{stmt}[1]{\renewcommand{\stmtname}{#1}\begin{stmtplain}}{\end{stmtplain}}
+\newenvironment{stmtrem}[1]{\renewcommand{\stmtname}{#1}\begin{stmtremark}}{\end{stmtremark}}
+
+\title[Birational section and Koenigsmann conjectures]{Birational Section and Koenigsmann Conjectures Proved over Every Totally Real Number Field}
+\author{Dave Goel}
+\subjclass[2020]{Primary 14H30, 12E30; Secondary 11R32, 12J10, 14G05, 11F80, 11G18}
+\keywords{Birational section conjecture, anabelian geometry, absolute Galois groups, Koenigsmann's conjecture, henselian valuations, totally real number fields, Shimura curves, potential automorphy}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove the birational section conjecture over every totally real number field. For every smooth projective geometrically connected curve, every continuous section of the absolute Galois sequence of its function field lies in a decomposition group at a unique rational point.
+
+More generally, we characterize all fields with the absolute Galois group of a given totally real number field \(F\). A field has absolute Galois group isomorphic to that of \(F\) if and only if it admits a possibly trivial henselian valuation with divisible value group and residue field isomorphic to \(F\). This includes Koenigsmann's conjecture for the rational numbers. There is no finite generation hypothesis on the field being characterized.
+
+We arrange a supercuspidal local representation by prescribing inertia at an elliptic point of a compact Shimura curve. Descent along a decomposition group retains this place after potential automorphy and gives an abelian variety even in even degree. A norm to an imaginary quadratic field removes the primes where the complex multiplication test would be supersingular. Varying translations then recovers all the local coordinates from these norms. Key algebraic steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{Lean's library does not yet contain the Galois theory of henselian valued fields, potential automorphy, Shimura curves or abelian varieties, so Theorems A and B and the existence of the place in Theorem C are not formalized. For a given place, its uniqueness, the divisibility of its value group and its henselianity are verified in Lean 4 from the hypothesis of Theorem C, together with the explicit algebra of Section 3 and further steps in Sections 2, 4, 5, 7, 9 and 10, including the value-group argument in the proof of Theorem B. The step in Section 9.2 assumes the norm identity (17), and the common representative in Section 9.1 assumes its valuation data. Checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_birational-section-totally-real-koenigsmann/tree/v1/lean}}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+\begin{itemize}
+\tightlist
+\item
+  We prove the birational section conjecture over every totally real number field, without a parity restriction on the degree.
+\item
+  We characterize the fields with the absolute Galois group of any such field. In particular we give the henselian characterization for the absolute Galois group of the rationals.
+\item
+  We construct an arithmetic test on the projective line. It uses a compact quaternionic family, one place with projective inertia of order three and corestriction to an imaginary quadratic field.
+\end{itemize}
+
+Write \(G_k\) for the absolute Galois group of a field \(k\). Homomorphisms and isomorphisms of profinite groups are continuous. By a place with values in a field we mean a valuation ring with a specified embedding of its residue field into that field, or equivalently its residue map extended by infinity off the valuation ring.
+
+\begin{stmt}{Theorem A}
+Let \(F\) be a totally real number field and \(X/F\) a smooth projective geometrically connected curve. Put \(\Omega=\overline{F(X)}\) and take \(\bar F\) inside it. For every section of
+\[
+ 1\longrightarrow G_{\bar F(X)}\longrightarrow G_{F(X)}
+       \longrightarrow G_F\longrightarrow 1                         \tag{1}
+\]
+there is a unique \(P\in X(F)\) such that the image lies in the decomposition group of some prolongation to \(\Omega\) of the valuation at \(P\).
+\end{stmt}
+
+\begin{stmt}{Theorem B}
+Let \(F\) be as in Theorem A and \(L\) any field. Then \(G_L\simeq G_F\) if and only if \(L\) has a henselian valuation, possibly trivial, with divisible value group and residue field isomorphic to \(F\).
+\end{stmt}
+
+\begin{stmt}{Theorem C}
+Let \(F\) be a totally real number field. If \(F\subset L\) and restriction \(G_L\to G_F\) is an isomorphism, there is a unique place \(L\to F\cup\{\infty\}\) fixing \(F\). Its valuation is henselian with divisible value group.
+\end{stmt}
+
+In A the section itself is located, before passing to an \'etale fundamental group. Thus a birationally liftable section for an open hyperbolic curve is rational or cuspidal. We make no assertion about the lifting of an arbitrary \'etale section. In B the field \(L\) need not be finitely generated, and there is no initially given map of fields. For \(F=\mathbb Q\) this is the characterization proposed by Koenigsmann. The relative assertion C will give both A and B.
+
+\subsection{The argument}
+
+Koenigsmann \cite{Koe} proved the local birational theorem and the resulting local existence statement for number fields. Stix \cite[{\S{}\S{}2--3}]{Sti} explains how to use compatible points on neighborhoods and how integrality on a torus can turn local information into rationality. In particular, for an imaginary quadratic field, the finiteness of the units becomes useful once one has an actual idele. Density-one integrality alone does not supply that idele.
+
+The direct inspiration here is Steklov \cite[{especially \S{}\S{}3--5}]{Ste}. His characterization over \(\mathbb Q\) uses the Legendre family and a residual reducibility or finite-conductor alternative. His work brings together modularity, the avoidance of an ordinary complex multiplication value by comparison of endomorphisms, and a norm-one torus. We give our own proofs of the steps needed here. We use no theorem from \cite{Ste} or \cite{Sti} as an input.
+
+For a family on an open curve, infinitely many primes of approach to the boundary can make finite ramification of a pullback along a section a substantial hypothesis. We use a family for which the Tate modules extend over the entire smooth base curve after a single finite cover in characteristic zero. The section then gives a \emph{fixed number field} over which every local representation comes from an actual abelian scheme fibre. Compactness of the base supplies simultaneous good reduction outside one finite set.
+
+Passing from the rational base field to an arbitrary totally real field introduces two obstacles. We give the common construction in full so the argument stands independently. First, one needs an actual abelian variety for the lattice comparison, even in even degree. We prescribe a local type giving both residual irreducibility and a finite supercuspidal component. We descend automorphy to the fixed field of a local decomposition group so that this place survives with its original completion. In the Jacobian of a Shimura curve we need only one occurrence of a prescribed representation. A trace argument on the centre of an endomorphism algebra takes care of all the other constituents of a suitable factor.
+
+Second, local fields of even degree may contain an imaginary quadratic field at primes where the corresponding complex multiplication reduction is supersingular. We do the geometric tests only over split rational primes. We eliminate the other valuations by a global norm. This operation loses the individual local coordinates, which we recover by treating translations as independent rational variables.
+
+For clarity fix
+\[
+ K=\mathbb Q(b),\quad b^2=-19,\qquad K'=\mathbb Q(\sqrt{-6}).
+\]
+The family has geometric fibres isogenous to squares of elliptic curves of complex multiplication types \(K'\) at \(0\) and \(K\) at \(b,-b\). The first supplies one ordinary test place. The second supplies the divisor to be avoided. We will use a fourth parameter, \(1\), for the local type.
+
+We use covariant Tate modules \(T_\ell\), their rational spaces \(V_\ell\) and arithmetic Frobenius throughout. Thus the determinant on an elliptic Tate module is the cyclotomic character \(\chi_\ell\). For a finite field of size \(Q\) the Frobenius endomorphism is the \(Q\)-power map.
+
+\section{Local information from an abstract group}
+
+\subsection{The algebraic constants}
+
+We use Koenigsmann\textquotesingle s characterization of \(p\)-adically closed fields \cite[{Facts 2.1--2.2 in the author text}]{Koe}. Fact 2.1 (4) to (3) gives the elementary equivalence below. It cites Prestel--Roquette and Koenigsmann (its references PR and Ko1). Fact 2.2 gives the relative statement, with references Ko1 and Po1 (Pop). If \(G_U\simeq G_{\mathbb Q_p}\), then \(U\) is elementarily equivalent to a finite extension of some \(\mathbb Q_{p'}\). For elementarily equivalent fields the finite Galois diagrams can be transferred. In the present situation we can be more explicit. A field elementarily equivalent to a finite local extension \(E\) has a copy of the relative algebraic closure \(E_{\mathrm{alg}}\) of \(\mathbb Q\) in \(E\). Indeed each finite subextension embeds by the existence of a root of the minimal polynomial of a primitive element. The choices are finite and compatible choices exist by compactness. The copy is relatively algebraically closed. For each polynomial over \(\mathbb Q\) the two fields have the same number of roots by elementarity. This accounts for all elements algebraic over \(\mathbb Q\).
+
+The henselian field \(E_{\mathrm{alg}}\) has completion \(E\) and the same absolute Galois group by Krasner approximation. Restriction from \(G_U\) onto this group is surjective by relative algebraic closedness. It is injective as well. For each degree \(m\) there are only finitely many isomorphism classes of extensions of \(E\) of degree \(m\). The number is the same over \(U\), since existence of \(j\) pairwise nonisomorphic such extensions is a first-order assertion using separable polynomials and matrices of algebra isomorphisms. The extensions obtained from \(E_{\mathrm{alg}}\) remain distinct by surjectivity on Galois groups. They thus exhaust the classes. The kernel, being normal, lies in every open subgroup and is trivial. Finally the abelianization of the absolute group of a finite \(p'\)-adic field has maximal pro-\(\ell\) quotient of torsion-free \(\mathbb Z_\ell\)-rank \(1+[E:\mathbb Q_{p'}]\) for \(\ell=p'\) and one otherwise by local class field theory. Consequently \(p'=p\) and \(E=\mathbb Q_p\) here. In particular restriction to algebraic constants realizes \(G_U\) as a full decomposition subgroup in \(G_{\mathbb Q}\).
+
+\begin{stmt}{Lemma 2.1}
+Every isomorphism between absolute groups of copies of \(\mathbb Q_p\) respects inertia and arithmetic Frobenius modulo inertia.
+\end{stmt}
+
+\begin{proof}
+In the standard tame quotient \(T=G_{\mathbb Q_p}/P_p\), with \(P_p\) wild inertia, the tame inertia \(I_t=\prod_{\ell\ne p}\mathbb Z_\ell(1)\) has quotient \(\widehat{\mathbb Z}\) acting by powers of \(p\). This action is faithful. Modulo \(p^m-1\) the order of \(p\) is \(m\) for every \(m\ge2\), since \(0<p^j-1<p^m-1\) for \(0<j<m\) and the modulus is prime to \(p\). An element of the kernel is thus divisible by every such \(m\) in \(\widehat{\mathbb Z}\) and equals zero.
+
+Any normal pro-\(p\) subgroup of \(T\) meets \(I_t\) trivially, so its commutators with \(I_t\) vanish. Faithfulness forces it inside \(I_t\), hence it is trivial. Thus \(P_p\) is the unique maximal normal pro-\(p\) subgroup. The closed commutator subgroup of \(T\) is \((p-1)I_t\), by commuting a lift of Frobenius with inertia and then passing to the quotient by these commutators. The subgroup \((p-1)I_t\) is closed as the continuous image of the compact group \(I_t\). Its centralizer is \(I_t\), since multiplication by \(p-1\) is injective on \(I_t\) and the quotient acts faithfully. This includes \(p=2\), when the commutator subgroup equals \(I_t\). Finally the unique class acting by the \(p\)-th power is the arithmetic Frobenius class.
+\end{proof}
+
+\begin{stmt}{Proposition 2.2}
+Given \(G_L\simeq G_F\) as in B, the relative algebraic constants in \(L\) are isomorphic to \(F\) and restriction onto their absolute group is an isomorphism.
+\end{stmt}
+
+\begin{proof}
+Since \(F\) has a real place its group contains an involution. Artin--Schreier implies that \(L\) has characteristic zero. Fix an isomorphism \(G_F\to G_L\) and compose with restriction to \(\overline{\mathbb Q}\), obtaining \(\phi:G_F\to G_{\mathbb Q}\). Compare this with the usual inclusion \(\iota\) after fixing embeddings. For a finite place of \(F\) of local degree one over \(p\), apply the preceding characterization to the fixed field in \(\bar L\) of the image of the decomposition group. It follows that \(\phi\) identifies this subgroup with a full \(p\)-decomposition group in \(G_{\mathbb Q}\). Lemma 2.1 applies after conjugating the two target decomposition groups to agree.
+
+For each finite Galois extension \(N/\mathbb Q\) containing the normal closure of \(F\), reduce both maps modulo \(G_N\). For every \(\sigma\in G_F\) their two values are conjugate in \(\operatorname{Gal}(N/\mathbb Q)\). In fact use Chebotarev over \(F\) in the joint finite quotient to realize the joint conjugacy class by Frobenius at a degree-one place, excluding rational primes ramified in \(N\) and places ramified in the extension of \(F\) cut out by the joint quotient. Places of higher residue degree have density zero. The two Frobenius images are conjugate by the local statement. Thus the two kernels at this level agree and the two images have the same cardinality. Passing to the limit, \(\phi\) is injective and its closed image has index \([F:\mathbb Q]\). Its fixed field in \(\overline{\mathbb Q}\) is precisely \(L\cap\overline{\mathbb Q}\). Uchida\textquotesingle s theorem \cite{U} on isomorphisms of open subgroups of \(G_{\mathbb Q}\) identifies this number field with \(F\).
+\end{proof}
+
+\subsection{Simultaneous local places}
+
+Assume henceforth that \(F\subset L\) as in C. Identify \(\bar F\) with the algebraic constants in \(\Omega=\bar L\) and let \(s:G_F\to G_L\) be the inverse to restriction. Then \(F\) is relatively algebraically closed in \(L\), \(L\) is linearly disjoint from \(\bar F\) over \(F\), and for every finite \(M/F\) in \(\bar F\)
+\[
+                   \Omega^{s(G_M)}=LM.                              \tag{2}
+\]
+This follows by taking the subgroup fixing \(M\) inside \(G_L\). The same assertion holds for an arbitrary algebraic extension inside \(\bar F\).
+
+\begin{stmt}{Lemma 2.3}
+For every finite place \(v\) of \(F\) there is an \(F\)-place of \(L\) into \(F_v\). It can be extended, for each \(w\mid v\) of \(M\) as above, to an \(M\)-place of \(LM\) into \(M_w\). For a smooth projective geometrically connected curve \(Y/M\) with \(M(Y)\subset LM\), write \(P_{Y,w}\in Y(M_w)\) for the resulting point. On every open \(U\subseteq Y\) containing that point the section induced by \(s|_{G_M}\) on \(\pi_1(U)\) restricts at \(w\) to its point section up to geometric conjugation.
+\end{stmt}
+
+\begin{proof}
+Take the relative algebraic closure \(F^h\) of \(F\) in \(F_v\), viewed inside \(\bar F\) for this choice of place. It is \(p\)-adically closed, where \(p\) is the residue characteristic. By (2) and \cite[{Fact 2.2}]{Koe}, \(F^h\) is an elementary substructure of \(LF^h\). Thus every finite system of polynomial equalities and inequalities of nonvanishing over \(F\) with a solution in \(L\) has a solution in \(F_v\).
+
+In particular there is an \(F\)-embedding of \(L\) in an ultrapower of \(F_v\). To construct it, index by finite parts of the field diagram, choose solutions there and use an ultrafilter containing all the sets of indices extending any given finite part. For indices where a variable is absent assign it an arbitrary value. Taking ultralimits in the compact projective line gives a place. Indeed the bounded elements (bounded on a member of the ultrafilter) form a valuation ring, and taking their limits in compact balls gives a residue homomorphism with kernel the infinitesimals. For \(M_w\) use the same ultrafilter and embed \(M\) by constants. Linear disjointness ensures that the resulting ring map on \(L\otimes_F M=LM\) is an embedding. The resulting place extends the original one. Properness gives the indicated compatible points on projective models. The map from \(s(G_M)\) on each fundamental group is defined by restriction, using the algebraic closure of \(M(Y)\) inside \(\Omega\).
+
+Here is the verification for fundamental groups. Choose compatible geometric base points at the generic point, and write \(\Pi=\pi_1(U)\) for the indicated open, possibly \(Y\) itself. The image \(H\subset\Pi\) of \(s(G_M)\) projects isomorphically onto \(G_M\). Each open subgroup containing \(H\) gives a finite \'etale neighborhood. It is geometrically connected since the subgroup projects onto \(G_M\). Its function field in \(\Omega\) is fixed by \(s(G_M)\), hence contained in \(LM\) by (2). Its completion has the compatible point just constructed. This point lies over \(P_{Y,w}\), and so belongs to the open neighborhood over \(U\) since normalization restricts to the original finite \'etale cover there.
+
+Fix an embedding for the place \(w\) and an \'etale path to the local point. The local point homomorphism acts on the geometric fibre of every such neighborhood. Each chosen rational lift gives a fixed coset, and the cosets are compatible. Their inverse limit is a fixed point of that homomorphism on \(\Pi/H\), by compactness and closedness of \(H\). A representative can be taken in the geometric group since \(H\) maps onto \(G_M\). Thus up to geometric conjugation the local image lies in \(H\) and must be the prescribed restriction there, since projection is an isomorphism on \(H\). This proves the lemma.
+\end{proof}
+
+In particular a lisse Tate module on \(Y\) pulled back by this section restricts at \(w\) to the Tate module of the actual fibre, with its integral lattice. We do not extend a section of the absolute Galois group of a function field by scalar change to the transcendental extension \(M_w/M\). Only a point, and a homomorphism to an \'etale fundamental group by restriction along \(G_{M_w}\to G_M\), were used.
+
+Our task is now to show that for each transcendental \(T\in L\) all these places take one and the same value \(x\in\mathbb P^1(F)\) on \(T\). The choice of \(T\) is arbitrary. We will also need translates of \(T\).
+
+\section{The real multiplication family}
+
+\begin{stmt}{Lemma 3.1}
+There is a principally polarized abelian surface \(A/\mathbb Q(u)\) with self-adjoint multiplication by \(\mathbb Q(\sqrt2)\) over \(\mathbb Q(u)\) and with a geometric action of the indefinite division quaternion algebra of discriminant six. At the three geometric parameters \(0,b,-b\), after passing to a cover with good reduction there, its geometric specializations are isogenous to squares of elliptic curves with complex multiplication by \(K',K,K\) respectively.
+\end{stmt}
+
+\begin{proof}
+We give the moduli and descent details since rationality of the coarse parameter alone would not suffice. In the notation of \cite[{\S{}3}]{BG}, put
+\[
+ \mathcal B=(2,-3)_{\mathbb Q},\quad i^2=2,\quad j_B^2=-3,\quad
+ ij_B=-j_Bi,\quad \mu=2j_B+ij_B .
+\]
+The polarization involution is \(a\mapsto\mu^{-1}a^*\mu\), with star the standard quaternion conjugation. Since \(i\) anticommutes with \(\mu\), this involution fixes \(i\). The ring \(R_2\) of \cite{BG} is \(\mathbb Z[i]\).
+
+Write \(j\) for the genus-two moduli parameter, distinct from the elliptic invariant. By \cite[{Propositions 3.5--3.6}]{BG} the invariants on the discriminant-six locus are
+\[
+ [J_2,J_4,J_6,J_{10}]=
+ [12(j+1),6(j^2+j+1),4(j^3-2j^2+1),j^3].
+\]
+For the generic point the only polarized automorphisms are the central signs by \cite[{Proposition 3.12}]{BG} and Torelli. Two separate descent data are needed.
+
+\begin{itemize}
+\tightlist
+\item
+  The Mestre obstruction of the underlying curve is
+  \((-6j,-2(27j+16))\) by \cite[{\S{}2 and Proposition 3.13}]{BG}. Indeed their equation (3.3) diagonalizes the conic up to scale with coefficients \(1,6j,2(27j+16)\). A point over the proposed field yields the model by parametrizing the conic and using the cubic.
+\item
+  The \(R_2\)-marked polarized surface has field of moduli \(\mathbb Q(j,\sqrt{-(27j+16)})\) at the generic point. This is the left intermediate field of \cite[{Theorem 3.17, p. 747}]{BG}. We verify it algebraically below to avoid dependence on the numerical identification of a CM point in the proof of \cite[{Proposition 3.9}]{BG}. On any polarized model over a field containing this intermediate field the marked action descends. Indeed a descent identification differs from a marking-preserving identification by a polarized automorphism, hence by a central sign.
+\end{itemize}
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\subsection{Checking the marking field by residues}
+
+In this subsection only, write \(F=\mathbb Q(j)\) with \(j\) indeterminate. The full marking curve \(V\) over the coarse line is a Klein four cover with involutions \(w_2,w_3,w_6\). The intermediate curves retaining respectively \(i,i\mu/2,\mu\) are its quotients by those involutions \cite[{Theorem 2.1 and pp. 739--740}]{BG}. These generic identifications can also be seen from the four sign choices on \(i,\mu\). Independent changes of sign preserve the order and the involution. Indeed \(j_B=(2-i)\mu/2\), and changing the sign of \(i\) alone sends \(j_B\) to \(3j_B+2ij_B\), preserving the order generated by \(i,(1+j_B)/2\). The four markings are distinct modulo the polarized automorphisms and exhaust the generic fibre of degree four. The stabilizers of \(i,i\mu/2,\mu\) give the three indicated subgroups.
+
+Let \(\delta,\epsilon\in F^\times/F^{\times2}\) give the respective signs of \(i,\mu\) under Galois transport to the chosen geometric object. The transport on endomorphisms is unambiguous since the only polarized automorphisms are signs. The quaternion algebra
+\[
+                  B_*=(2\delta,-6\epsilon)_F
+\]
+splits over the function field of the Mestre conic. Indeed there the curve has a model. In the two-dimensional Lie algebra of its Jacobian, the operators obtained by multiplying the differentials of \(i,\mu\) by \(\sqrt\delta,\sqrt\epsilon\) are defined over that field, because the signs cancel. Their squares and anticommutation give a unital representation of \(B_*\) in matrices of size two, hence an isomorphism by simplicity and dimension. By the Brauer kernel of a conic \cite[{Theorem 5.4.1 and Corollary 5.4.8}]{GS}, the class of \(B_*\) is zero or is the Mestre class.
+
+There are three distinct rational branch values \(z_d\) with inertia \(w_d\) \cite[{Lemma 3.1 and preceding paragraph}]{BG}. Above \(z_2\) the two points on \(V\) are conjugate over \(\mathbb Q(\sqrt{-1})\), and above \(z_3\) over \(\mathbb Q(\sqrt{-3})\), by the elliptic fixed point description and CM fields in the proof of that lemma. In particular the two points in each pair are distinct under complex conjugation. One can see the absence of real points directly in \cite[{\S{}2.1}]{BG}. A real moduli point would give an antiholomorphic polarized isomorphism commuting with the order on the torus with lattice \(\mathcal O\). On rational homology it would be right multiplication by an element \(e\) of \(\mathcal B\), since the order acts on the left. The alternating form \(\operatorname{tr}(\lambda_1^*\mu\lambda_2)\) is proportional to the polarization form (dividing by \(6\) makes it unimodular on \(\mathcal O\) with the sign set by the complex orientation) and changes sign under such an isomorphism, so \(\operatorname{nrd}(e)=-1\). Anticommutation with the complex structure, itself a right multiplication over \(\mathbb R\), gives reduced trace zero. Then \(e^2=1\) in a division algebra, impossible for reduced norm \(-1\).
+
+Writing \(W=\langle w_2,w_3\rangle\), the map \(V\to V^W\) is unramified off \(\{z_2,z_3,z_6\}\). At \(z_2\), \(\delta\) has even valuation with unit square class \(-1\), while \(\epsilon\) has odd valuation. At \(z_3\) both valuations are odd. The quotient \(V^3=V/\langle w_3\rangle\) retaining \(i\mu/2\) has function field \(F(\sqrt{\delta\epsilon})\). The two conjugate points above \(z_3\) remain distinct on this quotient, so their residue field \(\mathbb Q(\sqrt{-3})\) gives square class \(-3\) for the product of the unit parts. Here unit parts are obtained by removing uniformizer powers. The quaternion residue of \((a,b)\) is the square class of \((-1)^{v(a)v(b)}a^{v(b)}b^{-v(a)}\) reduced at the place \cite[{Proposition 4.7.1, Example 7.1.5 and Proposition 7.5.1}]{GS}. Thus \(B_*\) has residues \(-2\) at \(z_2\) and \(-1\) at \(z_3\), the latter from \(-2(-6)(-3)\) modulo squares. It is nonzero, hence equals the Mestre class. The only nontrivial residues of \((-6j,-2(27j+16))\) are
+\[
+                 -2\text{ at }0,\quad -1\text{ at }\infty,
+                 \quad 2\text{ at }-16/27.
+\]
+It follows that \(z_2=0\), \(z_3=\infty\) and \(z_6=-16/27\), since all residues of \(B_*\) away from the branch values are trivial. The character of \(i\) ramifies exactly at \(z_3,z_6\), and its square class at \(0\) is \(-1\). On the rational line this determines \(\delta=-(27j+16)\) modulo squares. This proves the required marking formula.
+
+\subsection{Rational interpolation}
+
+Take \(y=-9u^2/76\). Choose \(a\in\mathbb Q[u]\) congruent to \(4(1+u^2/19)-u/2\) modulo \(u(u^2+19)\) and to \(u-1\) modulo \((u-1)^2\), possible by coprimality. Set
+\[
+ t=\frac{16+2y^2-a^2}{2a},\qquad z=a+t,\qquad
+ j=-\frac{t^2+16}{27}.                                               \tag{3}
+\]
+Thus \(z^2-2y^2=t^2+16\) and the marked square root is \(t\). The obstruction becomes \((2(t^2+16)/9,2)\), split since \(2\) is the norm of \(2+\sqrt2\) and \(t^2+16\) is a norm by construction. The values are
+\[
+\begin{aligned}
+ (a,y,t,z)(0)&=(4,0,0,4),\\
+ (a,y,t,z)(b)&=(-b/2,9/4,13b/8,9b/8).
+\end{aligned}
+\]
+Indeed \((13b/8)^2+16=-2187/64=(9b/8)^2-2(9/4)^2\). Thus \(j(0)=-16/27\) and \(j(b)=j(-b)=81/64\), proving nonconstancy. Also \(t\) has a simple pole at \(1\), since \(16+2y(1)^2\ne0\) and \(a'(1)=1\). Thus \(j\) has a pole of order two there. The generic moduli calculation applies over \(\mathbb Q(u)\), and the genus-two model gives \(A\) as its Jacobian with the indicated multiplication.
+
+\subsection{Verification at the two discriminants}
+
+The special points have extra automorphisms. We only assert their geometric specialization. To see it, work after adjoining \(s_0^2=-6j\) and \(v_0^2=-2(27j+16)\), and if necessary making a further finite extension identifying the generic models. The parameter of \cite[{Theorem 3.14}]{BG} is \(t=-2(27j+16)=v_0^2\) (matching \(u=\sqrt t=v_0\) in \cite[{proof of Proposition 3.19, p. 748}]{BG}); substituting \(x=v_0 X\) and dividing the sextic by \(v_0^6\) gives
+\[
+ Y^2=(-4+3s_0)X^6+6v_0X^5+3(28+9s_0)X^4-4v_0X^3
+       +3(28-9s_0)X^2+6v_0X-(4+3s_0).
+\]
+This is the rescaling in \cite[{proof of Proposition 3.19, p. 748}]{BG}. The discriminant calculation in \S{}3.4 below proves smoothness at both values in characteristic zero, even when \(v_0=0\). The invariants specialize as above. Good abelian models with isomorphic generic fibres have isomorphic special fibres after common extension, by the N\'eron property.
+
+The sextic also gives a direct check of the descent used above. Over the generic \(j\)-line use variables \(X,Z\) for the binary form. Changing the sign of \(s_0\) interchanges \(X,Z\) and changing the sign of \(v_0\) negates \(X\). The corresponding matrices \(S\) (exchange) and \(D=\operatorname{diag}(-1,1)\) anticommute and have square one. In the projective linear group they therefore define a descent datum for the line with its unordered branch divisor via the two quadratic characters. Under the same descent by conjugation on \(2\) by \(2\) matrices, the elements \(s_0D,v_0S\) are invariant, anticommute and generate the descended algebra. Thus the twisted line has quaternion class \((s_0^2,v_0^2)=(-6j,-2(27j+16))\) by the projective-space and matrix-algebra correspondence \cite[{\S{}5.2}]{GS}. Over any splitting field of that class the descended divisor is a rational effective divisor of degree six on a projective line. Its binary equation gives a double cover with the required geometric isomorphism class. This checks sufficiency of the obstruction formula without having to descend a chosen square root of the binary form.
+
+Here is the precise part of \cite[{pp. 743--744, Propositions 3.7--3.8}]{BG} that we use. The parameters are \(-16/27\) for discriminant \(-24\) and \(81/64\) for discriminant \(-19\). As checked independently in \S{}3.4, their curves have equations \(Y^2=F(X^2)\), with cubics respectively
+\[
+\begin{aligned}
+ F_{-24}(Z)&=(1+\sqrt2)Z^3-3(7-3\sqrt2)Z^2-3(7+3\sqrt2)Z+1-\sqrt2,\\
+ F_{-19}(Z)&=2 Z^3-3(1+9b)Z^2-3(1-9b)Z+2 .
+\end{aligned}
+\]
+Use the two elliptic quotients \(y^2=F(Z)\) and \(y^2=ZF(Z)\), given by \(Z=X^2\) and \(y=Y,XY\) respectively. Their invariant differentials pull back to \(2X\,dX/Y\) and \(2\,dX/Y\). These form a basis, so the induced homomorphism of the Jacobian to the product is an \emph{isogeny}. This is all the proof needs. In particular no injectivity of that homomorphism is used. Opposite roots of the sextic give distinct Weierstrass points with the same two images.
+
+The elliptic invariants for the first pair are \(1728(1399\pm988\sqrt2)\), and those for the second are both \(-96^3\). One can check these values by taking the cubic and its reversed cubic and applying \(256(B^2-3AC)^3/(A^2\operatorname{disc}F)\) for \(F=AZ^3+BZ^2+CZ+D\). These are the indicated CM invariants in \cite[{\S{}3.3}]{BG}. The two elliptic curves in the first pair are isogenous since their complex lattices are ideals of the same imaginary quadratic field. This proves the lemma. \qed
+
+\subsection{A check of the sextic identifications}
+
+We include details so that neither the stronger isomorphism assertion about Jacobians on p. 743 of \cite{BG} nor a choice between powers of two in discriminant conventions is needed. Put \(s=s_0\), \(v=v_0\), \(x=s^2\), so \(v^2=9x-32\), and denote the rescaled homogeneous sextic by \(G\). For \(j=-16/27\), take \(s=4\sqrt2/3\), \(v=0\). Then \(G\) is \(-4\) times the homogenization of \(F_{-24}(X^2)\) with the variables interchanged.
+
+For the other comparison use the following normalization. Write the coefficients of a binary sextic in descending order, \emph{after dividing by the binomial coefficients}, as \(a_0,\ldots,a_6\). Form the invariant \(U\) and the quartic \(R\) by the sixth and fourth transvectants of the sextic with itself. In binomial coordinates these are
+\[
+\begin{aligned}
+ U&=2a_0a_6-12a_1a_5+30a_2a_4-20a_3^2,\\
+ R_0&=2(a_0a_4-4a_1a_3+3a_2^2),\\
+ R_1&=a_0a_5-3a_1a_4+2a_2a_3,\qquad
+ R_2=(a_0a_6-9a_2a_4+8a_3^2)/3 .
+\end{aligned}
+\]
+Obtain \(R_4,R_3\) from \(R_0,R_1\) by reversing the sextic. Use the quartic invariants
+\[
+\begin{aligned}
+ I&=R_0R_4-4R_1R_3+3R_2^2,\\
+ J&=R_0R_2R_4+2R_1R_2R_3-R_2^3-R_0R_3^2-R_4R_1^2 .
+\end{aligned}
+\]
+Thus \(U,I,J\) and the ordinary sextic discriminant \(\Delta\) give weighted coordinates of degrees \(2,4,6,10\). Indeed, by Igusa's description in characteristic zero, the even invariant ring is generated by the Igusa invariants of these degrees with the last proportional to \(\Delta\), and their weighted projective coordinates distinguish smooth binary sextics up to \(\mathrm{GL}_2\)-equivalence \cite[{\S{}2.3}]{MS}, with the isomorphism criterion also in \cite[{\S{}2.2}]{BG}. Only the even subring is needed here (the full ring also has an odd invariant of degree 15). The displayed transvectants and quartic invariants are invariant under determinant-one changes by contraction with the alternating tensor. Here \(J\) is the determinant of the middle catalecticant of the quartic. The change of generators is triangular and invertible. To check this in degrees four and six set \(a_0=a_6=1\), \(a_3^2=1/10\), the other coefficients zero. Then \(U=0\) and \(R\) has only \(R_2=3/5\) nonzero, so \(I,J\) are both nonzero. These coordinates therefore distinguish smooth sextics up to geometric equivalence.
+
+For \(G\) substitution gives \(U=(1152/5)(6-x)\) and
+\[
+   R=\frac{192}{25}\big(12+22s+3x,\ v(s-3),\ x-12,\
+                  v(-s-3),\ 12-22s+3x\big).
+\]
+Also \(\Delta(G)=2^{39}3^{12}x^3\). Indeed \(U\) is proportional to \(1+j\), so by the weighted formula at the start of \S{}3 applied generically, the discriminant is proportional to \(j^3\). This is a polynomial identity on \(v^2=9x-32\) with \(x=s^2\). Determine the constant at \(v=0\) by the first comparison. For either cubic \(F=AZ^3+BZ^2+CZ+D\) one has \(\Delta(F(X^2))=-64AD(\operatorname{disc}F)^2\) by factoring into three quadratics, and the two cubic discriminants are \(2^{14}3^3\) and \(13824^2\), respectively. This also checks smoothness directly.
+
+Now set \(j=81/64\), so \(x=-243/32\). Compare \(G\) with the homogenization \(G'\) of \(F_{-19}(X^2)\). The values of \(U\) are \(3132,1856\) and their ratio is \(\lambda=27/16\). The quartics \(R(G)/\lambda\) and \(R(G')\), after both are divided by \(32/75\), have respective coordinates
+\[
+\begin{aligned}
+ &\big(-115+704s/3,\ 32v(s-3)/3,\ -209,\
+                 32v(-s-3)/3,\ -115-704s/3\big),\\
+ &(-867+27b,\ 0,\ -430,\ 0,\ -867-27b).
+\end{aligned}
+\]
+Both give \(I=1320240\) and \(J=-249675200\) in this scaling. Finally the discriminants are \(-2^{24}3^{27}\) and \(-2^{44}3^{12}\) with ratio \(\lambda^5\). This proves the claimed geometric equivalence at \(81/64\) by the weighted criterion.
+
+\section{Compactification and local tests}
+
+\begin{stmt}{Lemma 4.1}
+There is a finite extension of \(\mathbb Q(u)\) with smooth projective model \(Y\) over its number field of constants, finite over the parameter line, such that \(A\) extends to an abelian scheme \(\mathcal A/Y\) with quaternionic multiplication. The fibres over the parameters of \S{}3 have the types there. Outside a fixed finite set of rational primes the following also hold.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  All local points of \(Y\) over finite extensions at the given prime give good reduction of their fibres.
+\item
+  If a point reduces over one of the three marked parameters, the geometric reduction of its fibre is isogenous to the reduction of the specified elliptic square by an isogeny of bounded degree. The bound is independent of the prime and the point.
+\end{enumerate}
+\end{stmt}
+
+\begin{proof}
+Take a finite extension defining the order action and apply local semistable reduction \cite[{Theorem 3.2}]{Il} at each of the finitely many bad closed points, realizing the required local extensions simultaneously via Krasner's lemma in complete discretely valued fields of characteristic zero with number-field residue fields, and taking the compositum of normal closures. The endomorphisms act on the N\'eron model and preserve the torus in the geometric neutral special fibre. If its rank were positive the rational cocharacter space would be a nonzero unital module over \(\mathcal B\). Such a module has dimension at least four, while the torus has rank at most two. Hence the torus vanishes and semistable reduction is good everywhere. The local good models glue to an abelian scheme over \(Y\) by uniqueness of N\'eron models, and the order \(\mathcal O\) extends to act on \(\mathcal A/Y\) by the N\'eron mapping property.
+
+Here good reduction everywhere on the cover refers to closed points of a curve \emph{in characteristic zero}. Its constant field need not be \(\mathbb Q\). We can always use a finite normal closure over \(\mathbb Q(u)\) and extend the abelian scheme by pullback. After a further constant extension take all the points in the supports of the marked fibres rational, as well as the comparison elliptic curves and the finitely many isogenies in Lemma 3.1. We may take the elliptic factors to have full multiplication by the maximal order. Replace a curve by an isogenous one if necessary.
+
+Spread the finite map of projective curves, smooth model, abelian scheme and prescribed geometric data over the integers of this field with finitely many primes inverted. Invert also the primes over \(2,3,19\), those below the degrees of the chosen isogenies and all primes of bad models or ramification of the fixed number fields. At a marked value, even when the map is ramified, the finite inverse image has support on the indicated sections after excluding finitely many more primes. Indeed this is true generically and the complementary constructible image in the arithmetic base omits its generic point. The isogenies on those sections and their reverse maps with composites multiplication extend outside a finite set. Any local point extends to the base by properness, with good abelian fibre. This proves both claims after passing to geometric residue fields.
+\end{proof}
+
+\subsection{Reduction types used below}
+
+For an elliptic curve with full multiplication by an imaginary quadratic order of discriminant equal to the field discriminant there is potential good reduction everywhere. This follows from semistable reduction and the absence of a faithful rational torus module of dimension one. At a split prime the two idempotents of the completed order split the divisible group over a finite extension where there is good reduction and all endomorphisms. Each summand has height one, seen on the characteristic-zero Tate module, free of rank one over the completed order up to isogeny by complex uniformization. The dimensions add to one. Thus one factor is \'etale and the other multiplicative up to geometric base change, giving ordinary reduction. At an inert prime ordinary reduction would give a unital action of a quadratic local field on the rational Tate space of the height-one \'etale quotient of the special divisible group. This is impossible. These are also the split and inert cases of the classical CM reduction theorem. In particular the two types stay distinct after any finite extension and any isogeny.
+
+\subsection{An elliptic point of order three}
+
+\begin{stmt}{Lemma 4.2}
+On the punctured \(u\)-line at \(u=1\) the local geometric monodromy on each rank-two real multiplication summand has projective order three. This is also true on reduction modulo each sufficiently large split coefficient prime \(\lambda\) of \(\mathbb Q(\sqrt2)\).
+\end{stmt}
+
+\begin{proof}
+The action on the upper half-plane, the quaternion lattice and the order-three fixed points are described in \cite[{\S{}\S{}2.1, 3}]{BG}. In detail the fully marked coarse curve is \(V=\mathbb H/\Gamma\), where \(\Gamma\) is the projective image of the units of reduced norm one. The quotient by the group of four Atkin--Lehner symmetries has two points of \(V\) above the image of the order-three points, each with stabilizer of order two in this group. Thus the coarse map has ramification two there. The identification of this image with \(j=\infty\) is the residue computation of \S{}3.1. The pole of order two in (3) therefore gives, on the analytic disc about \(1\), a lift to \(V\) of local degree one. Indeed both maps to a parameter at infinity are squares of local parameters after absorbing analytic units. Choosing one of these lifts amounts on the punctured disc to choosing the full marking.
+
+A circuit around the lifted point in \(V\) acts in the upper half-plane by a generator of the elliptic stabilizer of order three, up to inversion. To see the corresponding action on homology, write the marked lattice as \(\theta(\mathcal O)(z,1)^t\) for a real splitting \(\theta\) of the quaternion algebra. Replacing \(z\) by \(\gamma z\) changes the column to \(\theta(\gamma)(z,1)^t\) divided by the scalar denominator. Removing that scalar identifies the lattices by right multiplication by \(\gamma\). This is the action on the homology local system up to a sign. Indeed the period description gives the marked analytic family locally after choosing a homology basis, and on this punctured disc any two polarized identifications of the generic fibres differ by the central signs of \S{}3. The ratio of the two eigenvalues is unchanged by such a sign. This ratio is a primitive cube root of unity, since the projective matrix has order three.
+
+Over a splitting field the lattice tensored with the field is the matrix algebra, with the marked algebra acting on the left. Each eigenspace of left multiplication by \(i\) is a copy of the standard two-dimensional right module. Thus both see that same projective order. Comparison of finite torsion over \(\mathbb C\) with the topological local system proves the algebraic inertia assertion. The two eigenvalues remain distinct with quotient of order three away from \(3\), and the two integral idempotents for real multiplication exist at split primes away from \(2\).
+\end{proof}
+
+\textbf{Specialization of inertia.} Fix such a prime \(\lambda\) of rational characteristic \(l\ge7\). For all sufficiently large rational primes \(q\ne l\), any \(u_0\in\mathbb Q_q\) with \(v_q(u_0-1)=1\) gives projective inertia of order three on the residual summand. To check this choose a finite Galois cover trivializing the full residual system on a smooth open and normalize the parameter line. Over a number field we may split the points above \(1\) and all branch sections. Spread the smooth proper covering curves, finite map, deck action, open torsor and marked points away from finitely many primes. The inverse image divisor of \(1\) is the sum of the disjoint marked sections with their original ramification indices, by spreading this identity of divisors. Take \(q\) also prime to the group order. Over the completed strict unramified base at a point above \(1\), the parameter \(u-1\) is a unit times an \(e\)-th power of a relative parameter. The unit has an \(e\)-th root there by Hensel. Substitution of an element of valuation one gives the full cyclic inertia of order \(e\) by Eisenstein. Its action is the original one up to choice of a generator and conjugacy, since the stabilizers of the marked sections and their orders were spread as well. Projecting to the residual summand proves the assertion. This uses a fixed finite cover before \(q\) is chosen.
+
+\subsection{Local choices for all but finitely many translations}
+
+Fix \(T_0\in L\setminus F\), with local values \(x_v\). For \(a\in F\) set \(T=T_0+a\) and \(y_v=x_v+a\), with infinity unchanged. The symbol \(a\) now refers only to the translation. We prescribe a substitution \(u=h(T)\) over \(F\) fixing \(b\) and \(-b\). Choose primes in this order.
+
+\begin{itemize}
+\tightlist
+\item
+  Choose a large rational prime \(q\) split in \(K'\) and inert in \(K\), outside the exclusions of Lemma 4.1, and fix one \(v_0\mid q\) of \(F\). This is possible by Chebotarev for the two different quadratic fields. We require that \(h(y_{v_0})\) reduce to zero. There is no requirement on the residue degree of \(v_0\).
+\item
+  Choose a sufficiently large rational prime \(l\ge7\) split in \(\mathbb Q(\sqrt2)\), unramified in the normal closure of \(F(\zeta_3)\), and fix one of the two real multiplication idempotents at \(l\). At every place \(v\mid l\) require \(h(y_v)\) to lie in an open of good reduction of the original family. Indeed over a nonempty affine open of the parameter line the family and its real multiplication spread over the integers with finitely many primes inverted. The excluded polynomial has bounded degree, so avoiding its roots in the residue fields is possible for \(l\) large.
+\item
+  Choose a prime \(q_1\) large enough for the specialization assertion of \S{}4.2, split completely in \(F\), with \(q_1\equiv-1\bmod 3\) and \(q_1\equiv1\bmod l\), different from \(q,l\). In the normal closure of \(F(\zeta_3)\) prescribe complex conjugation, which fixes the normal closure of \(F\) since \(F\) is totally real. Prescribe the identity on \(\mathbb Q(\zeta_l)\). The two fields are disjoint by unramifiedness versus total ramification at \(l\), so Chebotarev gives such primes. At one \(v_1\mid q_1\) prescribe distance of valuation one from \(1\).
+\end{itemize}
+
+The primes are independent of the translation. Omitting finitely many \(a\) ensures \(y_v\notin\{b,-b\}\) at these finitely many places. Choose \(c\in F\) nonzero with \(1+c(y_v^2+19)\ne0\) at all finite inputs on this list. Use
+\[
+ h(X)=\frac{X+\alpha(X^2+19)}{1+c(X^2+19)},\qquad
+ h(\pm b)=\pm b,\quad h(y_{v_0})\equiv0,\quad
+ v_1(h(y_{v_1})-1)=1.                                             \tag{4}
+\]
+The condition at \(v_0\) is modulo its maximal ideal. All three requirements can be met by weak approximation on \(\alpha\in F\). The dependence at each finite input is affine with nonzero slope, and at infinity the value is \(\alpha/c\). The two fixed values guarantee nonconstancy. We can further avoid any finite set of bad characteristic-zero parameters at the prescribed places.
+
+For the rest of \S{}\S{}5--8 fix one of these translations and its substitution. At almost every other place \(h\) has good reduction as a morphism of projective lines, so reduction to either \(b\) or \(-b\) is preserved. Exact equality in characteristic zero is preserved everywhere. The tests at the three chosen primes use the original \(u\)-family at the specified local inputs and do not require good reduction of the substitution.
+
+\section{Finite ramification and modularity}
+
+Let \(A_T\) be the surface over \(F(T)\) obtained in \S{}4. Restrict \(s\) to the algebraic closure of \(F(T)\) in \(\Omega\) and define
+\[
+       \mathcal T_\ell=s^*T_\ell(A_T),\qquad
+       \mathcal V_\ell=\mathcal T_\ell\otimes_{\mathbb Z_\ell}\mathbb Q_\ell.
+\]
+In particular these are representations of \(G_F\). We first treat all coefficient primes, including 2 and 3.
+
+\begin{stmt}{Lemma 5.1}
+There is one finite Galois extension \(M/F\) such that, at every finite place \(w\) of \(M\), there is an abelian surface \(A_w/M_w\) with quaternionic multiplication, with
+\[
+          \mathcal T_\ell|_{G_{M_w}}\simeq T_\ell(A_w)
+                       \quad\text{for every }\ell.                  \tag{5}
+\]
+It is the fibre at a local point of the cover in Lemma 4.1 above \(h(y_v)\) for \(w\mid v\). Outside a fixed finite set the surfaces have good reduction. At every other place they have potentially good reduction.
+\end{stmt}
+
+\begin{proof}
+Embed the function field of the cover in \(\Omega\) over \(u=h(T)\). Take a finite normal extension \(N/F(T)\) containing it and the fields of definition of the required endomorphisms. The kernel of the action of \(s(G_F)\) on \(N\) corresponds to an open normal subgroup \(G_M\) of \(G_F\). We can enlarge \(M\) by any finite Galois extension, in particular to include all constants used in \S{}4. By (2), \(NM\subset LM\). The constants in \(NM\) are precisely \(M\) because \(s(G_M)\) fixes \(NM\) and acts on \(\overline{\mathbb Q}\) as \(G_M\). The smooth projective model over \(M\) maps to the original cover and carries the pullback of \(\mathcal A\). The two maps to the parameter line, directly through \(u\) and through \(T\) followed by \(h\), agree everywhere.
+
+By Lemma 2.3 the compatible point on this model has the asserted image and gives the local section. Its abelian fibre gives (5) since all the torsion group schemes of the pullback are finite \'etale on the whole model in characteristic zero. The good reduction statement follows by projecting the local point to the original cover and using Lemma 4.1. At the remaining places apply the same semistable reduction and torus argument to \(A_w\) itself. This proves the lemma.
+\end{proof}
+
+In particular for \(\ell\ne p\) the representations in (5) are unramified at all the good places. Discard also the finitely many rational primes ramified in \(M\). Inertia at a remaining place of \(F\) is contained in \(G_M\), so \(\mathcal V_\ell\) is finitely ramified over \(F\), with exclusions independent of \(\ell\) apart from \(\ell\) itself. For \(w\mid\ell\), comparison for good reduction after finite extension \cite[{Theorem 1.1(i)}]{BMS} gives potential crystallinity, hence the de Rham property over \(F_v\) for \(v\) below \(w\). After a finite extension where \(A_w\) has good reduction, with \(\chi_\ell\) of Hodge--Tate weight \(-1\), the duality between \(V_\ell(A_w)\) and \(H^1_{\mathrm{\acute et}}(A_{w,\overline{M_w}},\mathbb Q_\ell)\) gives weights \(-1,-1,0,0\) on the Tate module \cite[{Corollary 2 to Theorem 3, p. 180}]{Ta67}.
+
+\subsection{The two constituents}
+
+Over \(\overline{\mathbb Q}_\ell\), the two embeddings of the real field \(\mathbb Q(\sqrt2)\) give
+\[
+       \mathcal V_\ell\otimes\overline{\mathbb Q}_\ell
+                   = R_\ell\oplus R'_\ell .
+\]
+Both summands are \(G_F\)-stable. The quaternion element \(\mu\), defined over the chosen cover, interchanges them and is invertible. Thus both have dimension two and they are isomorphic on \(G_M\). The Weil pairing for the principal polarization is alternating, nondegenerate and valued in the cyclotomic line. The two eigenspaces are orthogonal by self-adjointness, so the pairing on each is nondegenerate. In particular
+\[
+          \det R_\ell=\det R'_\ell=\chi_\ell .                      \tag{6}
+\]
+This gives oddness. Each summand is potentially crystalline with weights from \(\{-1,0\}\), summing to \(-1\) by (6), hence distinct. All the coefficient decompositions here are defined over finite extensions of \(\mathbb Q_\ell\).
+
+Let \(w\) be a good place of \(M\) of residue size \(Q_w\) and characteristic different from \(\ell\). By (5) and the Weil theorem for abelian varieties over finite fields, both constituents on arithmetic Frobenius at \(w\) have characteristic polynomial
+\[
+             Z^2-a_w Z+Q_w,\qquad
+             a_w=\tfrac12\operatorname{tr}
+                (\operatorname{Frob}_w\mid V_\ell(A_w))\in\mathbb Q,  \tag{7}
+\]
+independent of \(\ell\), with all complex root absolute values \(Q_w^{1/2}\). Indeed the common trace is half the integral trace on the surface.
+
+\begin{stmt}{Lemma 5.2}
+For every \(\ell\), both summands are absolutely irreducible over \(F\).
+\end{stmt}
+
+\begin{proof}
+A stable line would yield a finitely ramified de Rham character, defined over a finite extension of \(\mathbb Q_\ell\) by the finite-dimensional algebra generated by the image. The character is locally algebraic on units at the primes above \(\ell\) \cite[{Chapter III}]{Ser}, \cite[{Appendix A.2}]{BLGGT}. On a subgroup of finite index in the global units the product of its algebraic local factors is trivial by reciprocity, since all other inertia images are finite. Indeed at a place of residue characteristic \(p\ne\ell\) the local units have an open pro-\(p\) subgroup and the coefficient units are virtually pro-\(\ell\). Removing the finite parts gives an algebraic relation \(\prod_\tau\tau(e)^{m_\tau}=1\) for all units \(e\) in that subgroup, indexed by embeddings of \(F\). View it in \(\mathbb C\) and take logarithms of absolute values. Since \(F\) is totally real, Dirichlet\textquotesingle s unit theorem makes all \(m_\tau\) equal. Dividing by the corresponding cyclotomic power leaves a character factoring through a finite ray class group. Thus at a good arithmetic Frobenius of \(M\) its original eigenvalue would have absolute value \(Q_w^j\) for some integer \(j\), contradicting (7).
+\end{proof}
+
+\subsection{Keeping a supercuspidal place}
+
+Use the chosen summand \(R_l\). Over \(F_{v_1}=\mathbb Q_{q_1}\) it is the corresponding summand of the actual local fibre by Lemma 2.3 on the smooth open. Its inertia is finite by potential good reduction and acts tamely. Indeed the residual action is tame by construction and the kernel of reduction is pro-\(l\). By \S{}4.2 a generator has residual eigenvalue ratio of order three, hence two distinct residual eigenvalues. Frobenius conjugates the generator to its \(q_1\)-th power. It cannot preserve both eigenlines, because that would fix the ratio, while \(q_1\) inverts it. This argument works over the algebraic closure of the residue field, so the residual representation is absolutely irreducible locally. In particular its global semisimplification does not change it. Since \(\mathbb Q_{q_1}\) contains \(\mu_l\), we have
+\[
+                  \bar R_l|_{G_{F(\zeta_l)}}\ \text{absolutely irreducible}.
+\]
+The characteristic-zero representation at \(v_1\) is likewise irreducible by reduction of a saturated line after coefficient extension. Its Weil representation is irreducible, as the Weil group is dense, with zero monodromy operator by finite inertia. Frobenius is semisimple since it exchanges the two characteristic-zero inertia lines.
+
+\begin{stmt}{Proposition 5.3}
+There is a totally real extension \(F_1/F\) with a place above \(v_1\) having the same completion, such that \(R_l^\vee|_{G_{F_1}}\) is associated to a parallel weight-two cuspidal Hilbert eigenform with trivial finite central character in unitary normalization. Its local component at that place is supercuspidal.
+\end{stmt}
+
+\begin{proof}
+Put \(\rho=R_l^\vee\), whose Hodge--Tate numbers are \(0,1\) at every embedding. It is regular algebraic, finitely ramified, and polarized by the alternating determinant pairing with multiplier \(\chi_l^{-1}\), totally odd by (6). It is crystalline at every place above \(l\) by the choices in \S{}4.3, Lemma 2.3 on the original open and \cite[{Theorem 1.1(i)}]{BMS}. The local fields are unramified over \(\mathbb Q_l\). The weights lie in \([0,l-2]\). Thus \cite[{Lemma 1.4.3(2)}]{BLGGT} gives potential diagonalizability. Lemma 1.4.2 there supplies the filtered lift used in proving this criterion.
+
+We give the avoidance detail in applying \cite[{Corollary 4.5.2}]{BLGGT}. The dimension is two, \(l\ge2(2+1)\), and residual irreducibility over \(F(\zeta_l)\) was just proved. Take \(B/F\) the finite Galois compositum of \(F(\zeta_l)\) and the field cut out by the residual representation. As in the proof of that corollary choose an imaginary quadratic extension \(J/F\) split above \(l\) and disjoint from \(B\) over \(F\), using a new ramified prime. As each completion of \(J\) above \(l\) is the corresponding completion of \(F\), it is unramified over \(\mathbb Q_l\) and the criterion of Lemma 1.4.3(2) still applies. The polarized datum over \(F\) restricts to a totally odd polarized datum over \(J\) with the same multiplier on \(G_F\). Residual irreducibility persists over \(J(\zeta_l)\), and \(\zeta_l\notin J\). Apply \cite[{Theorem 4.5.1}]{BLGGT} over \(J\) with ground CM field also \(J\), a singleton list, and avoidance field \(JB\). The bound there is \(l\ge2(d_1+1)\) with \(d_1\le2\), and the local hypotheses are unchanged. The resulting Galois CM extension \(J'/J\) is disjoint from \(JB\) over \(J\). Hence \(J'\cap B=F\). Its maximal totally real field \(P\) is Galois over \(F\), since \(J'=PJ\) and complex conjugation is central in a CM field\textquotesingle s automorphism group. More explicitly, the \([J':J]\) automorphisms over \(J\) restrict faithfully to \(P\), of degree \([J':J]\) over \(F\). Thus \(\bar\rho\) stays irreducible even over \(P(\zeta_l)\) and \(\rho|_{G_{J'}}\) is irreducible. The quadratic descent \cite[{Lemma 2.2.2}]{BLGGT} gives automorphy over \(P\).
+
+Let \(D\) be a decomposition group in \(P/F\) above \(v_1\) and set \(F_1=P^D\). The extension \(P/F_1\) is solvable Galois. Indeed \(D\) is a finite local Galois group with a wild inertia group of prime-power order, cyclic tame quotient of inertia and cyclic residue quotient. The chosen completion of \(F_1\) equals \(F_{v_1}\) by the local degree formula. Since \(\rho|_{G_P}\) is irreducible we can apply the same descent lemma to \(P/F_1\). This recovers the required local field without asking the potential automorphy extension to split at \(v_1\).
+
+By \cite[{Theorem 2.1.1(3)}]{BLGGT} the weight tuple is \((0,0)\) at each embedding, corresponding to parallel classical weight two. Its unitary central character is trivial by the determinant \(\chi_l^{-1}\), or equivalently by comparing at unramified places and applying class field theory. By part (2) of that theorem, the irreducible Frobenius-semisimple Weil parameter at the retained place corresponds to a supercuspidal component, since \(q_1\ne l\).
+\end{proof}
+
+\section{Comparison at all primes with one integral bound}
+
+\begin{stmt}{Proposition 6.1}
+There are a fixed finite Galois extension \(M/F\) as above, an abelian variety \(C/M\) of dimension \(r=2g>0\) and an integer \(D>0\) with the following property. At every prime \(\ell\) there is a \(G_M\)-equivariant injection
+\[
+        \mathcal T_\ell^{\oplus g}\longrightarrow T_\ell(C)
+        \quad\text{with cokernel killed by }D.                     \tag{8}
+\]
+\end{stmt}
+
+\begin{proof}
+We first obtain one occurrence in a Jacobian and then prove that a suitable entire abelian factor works at every prime.
+\renewcommand{\qedsymbol}{}\end{proof}
+
+\subsection{Realization and the trace on the centre}
+
+For the Hilbert form of Proposition 5.3, the representation \(\rho|_{G_{F_1}}\) occurs in \(H^1\) of a smooth projective curve over \(F_1\), with algebraically closed coefficients. We specify the use of the Shimura curve construction \cite[{\S{}\S{}0.3, 0.9--0.11, 2.1--2.3}]{Ca}, also described in \cite[{Theorem 2.3 and its proof}]{Da}. Use the quaternion algebra split at one real place and ramified at all the others. For odd degree take no finite ramification. For even degree ramify also at the retained finite place. This is exactly the square-integrability hypothesis in \cite[{\S{}0.3}]{Ca}, since that component is supercuspidal. Jacquet--Langlands gives the transfer as in \cite[{\S{}0.10}]{Ca}. In \cite[{\S{}0.2, p. 409}]{Ca} the central character of \(D_{k,w}\) is \(t\mapsto t^{-w}\). Thus Proposition 5.3 gives \(k_i=2\) and \(w=0\). Both exponents in \cite[{\S{}2.1.1, p. 418}]{Ca} vanish, since \(k_i-2=0\) and \((w-k_i+2)/2=0\). The sheaf is therefore constant.
+
+In the decomposition of \cite[{\S{}\S{}2.2.3--2.3}]{Ca}, taking an open compact level with nonzero invariants exhibits the two-dimensional multiplicity space in first cohomology. For \(F_1=\mathbb Q\) take parabolic cohomology \cite[{\S{}0.11}]{Ca}, namely the first cohomology of the compactification. Disconnected curves cause no difficulty, since the identity component of the Picard scheme gives the sum of the geometric Jacobians with its descent. The unramified polynomials of this space, in the geometric Frobenius convention, are the Hecke polynomials with determinant the residue cardinality. The contragredient convention of \cite[{\S{}0.5, p. 410}]{Ca} gives \(\xi_i^{-1}\omega_{\mathfrak p}^{-1/2}\), agreeing with \cite[{Theorem 2.1.1(2)}]{BLGGT} because the unitary inducing characters have product one and inversion permutes them. These polynomials identify its semisimplification with \(\rho|_{G_{F_1}}\) by \cite[{Theorem 2.1.1(2)}]{BLGGT} and Chebotarev. Here we only need the unramified places in \cite[{Theorems (B), (B')}]{Ca}. In particular we do not use the irreducibility remark after Theorem (A). Dualizing, \(R_l|_{G_{F_1}}\) occurs in the covariant Tate module of an abelian variety. It is absolutely irreducible by the retained local place. For comparison with a construction using a full coefficient-field action see \cite[{proof of Corollary 2.4}]{Ta}. We need no such action.
+
+By complete reducibility up to isogeny take an \(F_1\)-simple factor \(B\) whose rational Tate module contains that representation after scalar extension. Let \(D_B=\operatorname{End}_{F_1}^0(B)\) and let \(Z_B\) be its centre, a number field. Enlarge \(M\) to be Galois over \(F\) and contain \(F_1\). We claim that at all good places \(w\) of \(M\) outside a finite set the characteristic polynomial on \(V_l(B)\) is
+\[
+                      (X^2-a_w X+Q_w)^{\dim B}.
+\]
+Here and below we exclude residue characteristic \(l\) in computing on \(V_l\).
+
+Indeed Faltings\textquotesingle{} semisimplicity and endomorphism theorems over \(F_1\) \cite[{Chapter VI, \S{}3}]{Fa} identify the commutant over \(\overline{\mathbb Q}_l\) with a product of full matrix algebras, one for each embedding \(\tau:Z_B\hookrightarrow\overline{\mathbb Q}_l\), all of the same size \(e\) since \(D_B\) is central simple over \(Z_B\). Write the corresponding isotypic summands as \(W_\tau^{\oplus e}\). One \(W_{\tau_0}\) is \(R_l|_{G_{F_1}}\).
+
+For any nonnegative integer \(j\) and such \(w\) the functional
+\[
+ z\ \longmapsto\ \operatorname{tr}(z\,\operatorname{Frob}_w^j\mid V_l(B)),
+ \qquad z\in Z_B,
+\]
+takes rational values. After clearing denominators it is the trace of an actual endomorphism on the good special fibre, by specialization of endomorphisms and unramified comparison. The characteristic polynomial of an abelian variety endomorphism is integral and independent of the auxiliary prime \cite[{Proposition 12.9}]{Mi}. By the nondegenerate trace pairing the functional is \(z\mapsto\operatorname{Tr}_{Z_B/\mathbb Q}(z\,t_j)\) for some \(t_j\in Z_B\). Independence of the embeddings then gives
+\[
+                 e\operatorname{tr}(\operatorname{Frob}_w^j\mid W_\tau)
+                              =\tau(t_j).
+\]
+For \(\tau_0\) the value is rational by (7), including for \(j=0\), by the quadratic recurrence. Thus \(t_j\) itself is rational. Every \(W_\tau\) has dimension two and the same traces of powers, which proves the claim. The argument allows arbitrary splitting of these representations on further restriction to \(M\).
+
+Take \(C=B_M^2\) and \(g=\dim B\). Independence of the good reduction polynomials from the auxiliary prime gives the asserted polynomial for \(B\) also at each \(\ell\) away from the residue characteristic. We compare on \(G_M\).
+
+Both \(V_\ell(C)\) and \(\mathcal V_\ell^{\oplus g}\) have polynomial \((Z^2-a_w Z+Q_w)^{2g}\) there. The former is semisimple over \(M\) by \cite[{Chapter VI, \S{}3, Theorem 1}]{Fa}. For the latter each absolutely irreducible constituent over \(G_F\) restricts semisimply to the normal finite-index subgroup \(G_M\). Indeed the sum of the conjugates of a minimal nonzero \(G_M\)-subspace is the whole constituent and each conjugate is simple over \(G_M\). Semisimplicity descends, or one can work over algebraically closed coefficients throughout this step since we are in characteristic zero. Chebotarev and Brauer--Nesbitt give
+\[
+          (\mathcal V_\ell|_{G_M})^{\oplus g}
+                       \simeq V_\ell(C)|_{G_M}.                     \tag{9}
+\]
+The space of intertwiners is defined by linear equations over \(\mathbb Q_\ell\), a finite subcollection sufficing by finite dimension. Nonvanishing of the determinant somewhere over the algebraic closure implies nonvanishing somewhere over the infinite field \(\mathbb Q_\ell\). Thus (9) holds over that field.
+
+\subsection{The lattice argument}
+
+For each \(\ell\) identify the rational spaces by (9), multiplying the identification by a scalar power of \(\ell\) so the image lattice \(\Gamma\) of \(\mathcal T_\ell^{\oplus g}\) contains \(\Lambda=T_\ell(C)\). The finite subgroup
+\[
+           \Gamma/\Lambda\subset V_\ell(C)/T_\ell(C)
+                             = C[\ell^\infty](\overline{\mathbb Q})
+\]
+is \(G_M\)-stable, hence gives a finite subgroup scheme over \(M\). Let \(\varphi:C\to C'\) be the quotient. Under \(V_\ell(\varphi)\) the preimage of \(T_\ell(C')\) is exactly \(\Gamma\). This follows on dividing by \(\Lambda\), where the kernel is precisely the subgroup just specified.
+
+By \cite[{Chapter VI, \S{}3, Corollary on p. 211}]{Fa}, only finitely many \(M\)-isomorphism classes occur among all \(M\)-abelian varieties \(M\)-isogenous to \(C\). Choose one isogeny back to \(C\) for each representative and let \(D\) be a common positive multiple of their degrees. Transport the chosen isogeny to \(C'\) and compose it on Tate modules with the identification of \(\Gamma\) with \(T_\ell(C')\). This gives (8), since multiplication by the degree of an isogeny factors through it in both directions. The identification can vary with \(\ell\), while \(D\) is fixed. \qed
+
+\subsection{The consequence at the auxiliary prime}
+
+Writing \(p\) for the residue characteristic, we use the following consequence of (5) and (9). If \(A_w\) has good reduction, then \(C\) has good reduction over \(M_w\) by N\'eron--Ogg--Shafarevich \cite[{Theorem 1}]{ST} applied at any \(\ell\ne p\). The special fibres of \(C\) and \(A_w^g\) are isogenous over \(k(w)\) by unramified specialization and Tate's finite-field theorem \cite[{Theorem 1(c) and Main Theorem}]{Ta66}. The same reasoning works after finite extension of \(M_w\). At a good place the lattice comparison (8) for \(\ell\ne p\) becomes an injection on the Tate lattices of the special fibres with the same bound.
+
+In particular at a place above \(v_0\) the original cover gives good ordinary reduction of \(A_w\), by (4) and Lemma 4.1. Thus \(C\) has good ordinary reduction there. It follows for every elliptic curve \(E\) with CM by \(K\) that
+\[
+                 C_{\overline{\mathbb Q}}\text{ is not isogenous to }E^r.                             \tag{10}
+\]
+Indeed after replacing \(E\) by an isogenous curve with full multiplication, passing to a finite extension for the isogeny and good models, and reducing, one would get a power of a supersingular elliptic curve at the inert prime \(q\) by \S{}4.1. An isogeny extends between good models and remains an isogeny on reduction, as is seen by extending a reverse isogeny as well. This would contradict ordinarity.
+
+\section{Integral centres and reduction modulo infinitely many primes}
+
+\begin{stmt}{Lemma 7.1}
+If an abelian variety \(C_0\) of dimension \(r\) over an algebraically closed field of characteristic zero admits \(K\subset\operatorname{End}^0(C_0)\) acting by a single embedding on its Lie algebra, then it is isogenous to \(E^r\) with \(E\) of CM type \(K\).
+\end{stmt}
+
+\begin{proof}
+Over \(\mathbb C\), write the torus as \(\mathbb C^r/\Lambda\). The rational span of \(\Lambda\) is \(r\)-dimensional over \(K\). A basis over \(K\) spans \(\mathbb C^r\) over \(\mathbb C\) since the action on the covering vector space is scalar. In that basis \(\Lambda\) is commensurable with \(\mathcal O_K^r\). This gives the asserted isogeny of complex tori, algebraic by projectivity. The CM elliptic curve may be taken over \(\overline{\mathbb Q}\) by \S{}3. The argument works over any algebraically closed field of characteristic zero by descent to a finitely generated subfield and embedding that subfield into \(\mathbb C\). Existence of an isogeny over an algebraically closed extension descends to an algebraically closed base. For instance spread it and a reverse map with composites a fixed multiplication over a finitely generated base algebra, then specialize at a closed point.
+\end{proof}
+
+\subsection{The endomorphism at a meeting prime}
+
+Suppose that for infinitely many rational primes \(p\) split in \(K\) there is a place \(v\mid p\) of \(F\) at which \(y_v\) reduces to one of the conjugates of \(b\). Remove the finite exceptions of \S{}\S{}4--6, the primes of bad reduction of \(C\), the primes of bad reduction of \(h\) and the primes dividing \(2\cdot3\cdot19\). By (4) the reduction of \(h(y_v)\) then has the same property.
+
+Choose \(w\mid v\) in \(M\). Over a sufficiently large finite residue extension \(k\) the reductions
+\[
+             C_0=\overline C,\qquad A_0=\overline{A_w}^{\,g}
+\]
+are isogenous to \(E_0^r\), where \(E_0\) is an ordinary reduction of an elliptic curve with full CM by \(\mathcal O_K\). Indeed \S{}6.3 gives the first comparison and \S{}4 the second. We choose \(k\) so all geometric endomorphisms and the indicated isogenies are defined there, possible by finite generation of Hom. We may take an isogeny between \(A_0\) and \(E_0^r\) whose degree divides a fixed positive integer \(d_0\), by the finitely many spread isogenies. Either direction suffices.
+
+Here \(\operatorname{End}^0(E_0)=K\). To recall the argument, specialization injects \(\mathcal O_K\) (use any prime-to-\(p\) Tate module). The Frobenius \(\pi\) over \(k\) has one unit and one nonunit root at \(p\) by ordinarity (compare \cite[{\S{}\S{}1.1, 1.16, Example (3) on p. 449, and \S{}3.8}]{CO}). Indeed the Frobenius quadratic annihilates the elliptic curve by Cayley--Hamilton on a prime-to-\(p\) Tate module. On the nonzero geometric \(p\)-torsion the Frobenius is invertible, so its trace in that quadratic is a unit modulo \(p\) since the constant term is \(|k|\). Its commutant on a rational Tate module away from \(p\) has dimension two, giving the reverse bound on endomorphisms by \cite{Ta66}. Thus \(\pi\) generates \(K\), and \(\operatorname{End}(E_0)=\mathcal O_K\). Both rational endomorphism algebras of \(C_0,A_0\) are \(M_r(K)\), with Frobenius the central scalar \(\pi\) under the isogenies over \(k\). Write \(Z_C,Z_A\) for the integral centres, each the intersection of the integral endomorphisms with the rational centre. These are orders in \(K\). Composing scalar multiplication on \(E_0^r\) with the isogeny and a reverse map shows that \(d_0\mathcal O_K\subset Z_A\).
+
+\begin{stmt}{Lemma 7.2}
+For \(D_1=Dd_0\) we have \(D_1\mathcal O_K\subset Z_C\), independently of \(p\). Every element of \(Z_C\) acts by a scalar on \(\operatorname{Lie} C_0\).
+\end{stmt}
+
+\begin{proof}
+For \(\ell\ne p\), (8) over \(k\) identifies \(T_\ell(A_0)\) with a lattice \(\Lambda'\) inside \(\Lambda=T_\ell(C_0)\) satisfying
+\[
+                         D\Lambda\subset\Lambda'\subset\Lambda .
+\]
+The rational commutants of Frobenius are identified, and by \cite[{Main Theorem}]{Ta66} these are the rational endomorphism algebras tensored with \(\mathbb Q_\ell\). Their centres are identified as quadratic \'etale algebras, so the maximal orders correspond. The image of \(d_0(\mathcal O_K\otimes\mathbb Z_\ell)\) preserves \(\Lambda'\). Multiplying by \(D\) makes it preserve \(\Lambda\). The integral assertion of the same theorem therefore gives
+\[
+                 D_1(\mathcal O_K\otimes\mathbb Z_\ell)
+                                      \subset Z_C\otimes\mathbb Z_\ell.
+\]
+Here taking the centre commutes with this base change, since it amounts to the kernel of finitely many commutator maps and \(\mathbb Z_\ell\) is flat over \(\mathbb Z\).
+
+At \(p\), \(Z_C\subset\mathcal O_K\) already contains the Frobenius \(\pi\) of \(C_0\). Since \(\pi\bar\pi=|k|\) and \(C_0\) is ordinary, exactly one coordinate of \(\pi\) in \(\mathcal O_K\otimes\mathbb Z_p=\mathbb Z_p^2\) is a unit and the other has positive valuation, so the two coordinates differ by a unit. Interpolating on the two coordinates gives
+\[
+                   \mathbb Z_p[\pi]=\mathbb Z_p^2=Z_C\otimes\mathbb Z_p.
+\]
+The lattice inclusions at every prime give the assertion over \(\mathbb Z\). The action by differentials of \(Z_C\) factors through \(Z_C/pZ_C\), which by this last equality is generated over \(\mathbb F_p\) by Frobenius. Its differential is zero since it is a positive power of the \(p\)-power map. Hence the differential of every central endomorphism is scalar.
+\end{proof}
+
+\subsection{One graph polynomial}
+
+For every such \(p\), take \(\alpha=D_1 b\) in \(Z_C\) and \(m=19D_1^2\). Thus
+\[
+                \alpha^2=[-m],\qquad d\alpha\text{ is scalar}.       \tag{11}
+\]
+Fix a symmetric very ample bundle \(\mathcal L\) on \(C\) and spread \(C,\mathcal L\) over a nonempty open \(S\) of \(\operatorname{Spec}\mathcal O_M\) with \(\mathcal L\) relatively very ample. The Rosati involution of \(\mathcal L\) preserves the centre and acts by conjugation on \(K\), since fixing \(b\) would violate positivity for \(b^\dagger b=-19\). Here we use \cite[{Theorem 17.3}]{Mi}. Hence \(\alpha^\dagger\alpha=[m]\). On the geometric special fibre put \(\lambda=\varphi_{\mathcal L}\), where \(\varphi_{\mathcal L}(x)=t_x^*\mathcal L\otimes\mathcal L^{-1}\). Commuting translation with pullback gives \(\varphi_{\alpha^*\mathcal L}=\alpha^\vee\lambda\alpha=\lambda\alpha^\dagger\alpha=m\lambda\). By injectivity on the rational N\'eron--Severi group in \cite[{Proposition 17.2}]{Mi}, \(\alpha^*\mathcal L\) has numerical class \(m\) times that of \(\mathcal L\). Under the first projection the restriction of \(\mathcal L\boxtimes\mathcal L\) to the graph is \(\mathcal L\otimes\alpha^*\mathcal L\). Its top self-intersection depends only on its numerical class. Thus Riemann--Roch \cite[{Theorem 13.3(b)}]{Mi} gives the graph of \(\alpha\) in \(C_0\times C_0\) the Hilbert polynomial
+\[
+             n\longmapsto (1+m)^r n^r\,\chi(C,\mathcal L)
+\]
+for the exterior product polarization. The Euler characteristic is constant in this flat family. Both \(m\) and the polynomial are independent of \(p\).
+
+Graphs form an open locus in the Hilbert scheme. Fixing their polynomial \(P\) gives a scheme \(\operatorname{Hom}_S^P(\mathcal C,\mathcal C)\) open in \(\operatorname{Hilb}^P\) and open and closed in the full morphism scheme \cite[{\S{}4(c), p. 268, ``une partie \`a la fois ouverte et ferm\'ee quasi-projective sur $S$''}]{Gr}. It is of finite type over \(S\). On this scheme, preservation of the zero section is a closed condition, and on each geometric fibre this condition alone implies the group homomorphism property by rigidity of abelian varieties \cite[{Corollary 2.2}]{Mi}. Imposing the square relation in (11) cuts out a closed subscheme (its complement is the projection of the open non-equality locus along the smooth (hence universally open) morphism), and on the resulting locus the differential is a bundle endomorphism whose membership in the subbundle of scalar endomorphisms is closed. Hence the locus of endomorphisms satisfying (11) is closed (in particular locally closed and constructible) in \(\operatorname{Hom}_S^P(\mathcal C,\mathcal C)\). Testing equalities on geometric points suffices on each smooth fibre.
+
+The image of this constructible locus in \(S\) contains infinitely many closed points. By Chevalley's theorem it contains the generic point, since a constructible subset of \(S\) missing the generic point is finite. Thus an endomorphism satisfying (11) exists over \(\overline{\mathbb Q}\). The element \(\alpha/D_1\) generates \(K\) and acts through a single embedding on the Lie algebra. By Lemma 7.1 this contradicts (10). We have proved
+\[
+        y_v\bmod v\ \notin\{b,-b\}\bmod v
+             \quad\text{at all }v\mid p\text{ for almost all split }p.    \tag{12}
+\]
+
+\section{Exact local hits and lifting Frobenius}
+
+\begin{stmt}{Proposition 8.1}
+For every rational prime \(p\) split in \(K\) and each \(v\mid p\) of \(F\) we have \(y_v\notin\{b,-b\}\) in \(\mathbb P^1(\overline{\mathbb Q}_p)\).
+\end{stmt}
+
+\begin{proof}
+Suppose there is equality. Choose \(w\mid v\) in \(M\). Then \(h(y_v)=y_v\) by (4). By (4) and (5) the characteristic-zero surface \(A_w\) becomes isogenous to the square of an elliptic curve \(E\) with full multiplication by \(\mathcal O_K\) over a finite extension of \(M_w\). This conclusion uses the geometric fibres of the original cover, so there is no exception for a prime removed in (12).
+
+Pass to a finite local extension \(F_{\mathrm{loc}}/M_w\) over which the isogeny and the multiplication are defined and \(E\) has good reduction. Then \(A_w\) and \(C\) have good reduction there by the prime-to-\(p\) comparison of \S{}6.3. Write \(R\) for the ring of integers, \(k\) for its residue field, and \(\mathcal E,\mathcal C\) for the good models. Their special fibres are denoted \(E_0,C_0\). The latter is isogenous to \(E_0^r\) over \(k\) and \(E_0\) is ordinary. As in \S{}7.1 its geometric endomorphism ring is \(\mathcal O_K\), enlarging \(F_{\mathrm{loc}}\) if necessary. Specialization from \(E\) already contains this full order, hence the \(|k|\)-power Frobenius \(\pi_E\) of \(E_0\) lifts to an endomorphism \(\eta\) of \(\mathcal E\) over \(R\). The element \(\pi_E\) generates \(K\) and has irreducible quadratic polynomial over \(\mathbb Q\), as the two \(p\)-adic valuations of Frobenius are distinct.
+
+The extra information at the coefficient prime \(p\) is essential. By (9), (5) and the isogeny in characteristic zero we have
+\[
+                         V_p(C)|_{G_{F_{\mathrm{loc}}}}\simeq V_p(E^r)|_{G_{F_{\mathrm{loc}}}}.        \tag{13}
+\]
+Multiply this isomorphism and its inverse by powers of \(p\) to get integral homomorphisms of Tate modules with both composites \([p^a]\) for a common \(a\ge0\). Tate's full faithfulness for \(p\)-divisible groups over \(R\) \cite[{Theorem 4 and Corollary 1, pp. 180--181}]{Ta67} gives morphisms over \(R\)
+\[
+             H=\mathcal E^r[p^\infty]\ \xrightarrow{\ f_1\ }\
+             G=\mathcal C[p^\infty]\ \xrightarrow{\ f_2\ }\ H
+\]
+with those composites. Here \(R\) is a complete discrete valuation ring with fraction field of characteristic zero, including in the ramified case. There is no assertion that (13) comes from an isogeny of abelian varieties over \(F_{\mathrm{loc}}\).
+
+Consider the actual endomorphism \(v=f_1\eta^{\oplus r}f_2\) of \(G\). On the special fibre each of the two morphisms commutes with \(|k|\)-power Frobenius in the functorial sense, since both reduce over \(k\). Consequently
+\[
+               v_k=[p^a]\pi_C\big|_{C_0[p^\infty]},                 \tag{14}
+\]
+where \(\pi_C\) is the \(|k|\)-power Frobenius of \(C_0\). This works even if the reduction of \(f_1\) differs from every comparison isogeny on abelian varieties.
+
+For each \(n\ge1\) reduce \(v\) to \(R/\mathfrak m_R^n\). Together with the abelian endomorphism \([p^a]\pi_C\) over \(k\), relation (14) gives a morphism of Serre--Tate deformation data. In the Artin ring \(R/\mathfrak m_R^n\), both the element \(p\) and the ideal \(I=\mathfrak m_R/\mathfrak m_R^n\) with residue ring \((R/\mathfrak m_R^n)/I=k\) are nilpotent. Thus \cite[{Theorem 1.2.1}]{Ka} gives a unique abelian endomorphism of the reduction of \(\mathcal C\) inducing both maps. Uniqueness makes these endomorphisms compatible. By formal GAGA over the complete ring \(R\) \cite[{III, Theorem 5.4.1 and Scholie 5.4.2}]{EGA} they give an endomorphism \(v_C\) of \(\mathcal C\). The group law persists by full faithfulness of completion, and the map on the divisible group is \(v\) by equality on every finite torsion level modulo every \(\mathfrak m_R^n\).
+
+The rational endomorphism \(p^{-a}v_C\in\operatorname{End}^0(C_{F_{\mathrm{loc}}})\) satisfies the quadratic polynomial of \(\pi_E\). Indeed the integral endomorphism \(v_C\in\operatorname{End}_R(\mathcal C)\) reduces to \([p^a]\pi_C\) (so \(p^{-a}\overline{v_C}=\pi_C\) in \(\operatorname{End}_k^0(C_0)\)), which satisfies the \(p^a\)-scaled quadratic polynomial of \(\pi_E\) by the isogeny over \(k\) to \(E_0^r\), and specialization on \(\operatorname{End}_R(\mathcal C)\) is injective by good reduction and the prime-to-\(p\) Tate module. Hence we get a copy of \(K\) in \(\operatorname{End}^0(C_{F_{\mathrm{loc}}})\).
+
+It acts by a single embedding on the Lie algebra. To see this directly, over each \(R/\mathfrak m_R^n\) the Lie algebra of the divisible group of an abelian scheme equals that of the scheme. Indeed for \(p^j\) zero in the ring, the differential of \([p^j]\) vanishes, so its kernel has the full Lie algebra. The differential of \(\eta^{\oplus r}\) is the same scalar on every summand. On composing with the differentials of \(f_1,f_2\) the scalar is multiplied by \(p^a\). Thus \(dv_C\) is scalar modulo every \(\mathfrak m_R^n\), hence over \(R\). After inverting \(p\) the asserted scalar action follows. This calculation takes Lie algebras on the thickenings, avoiding any inference from the Lie algebra of finite \'etale generic torsion.
+
+Lemma 7.1 over \(\overline{F_{\mathrm{loc}}}\) and descent of the isogeny to \(\overline{\mathbb Q}\) now contradict (10).
+\end{proof}
+
+\section{The norm and the missing valuations}
+
+\subsection{Corestriction}
+
+Return to the original \(T_0\in L\setminus F\). For each allowed \(a\) form the Kummer class of
+\[
+                        z=\frac{T_0+a-b}{T_0+a+b}\in L(b)^\times .
+\]
+Since \(F\) is totally real, \(F\cap K=\mathbb Q\). In particular \(F\) and \(K\) are linearly disjoint and the nonidentity automorphism of \(K\) extends uniquely to \(c\) on \(FK\) fixing \(F\). Since \(L\) is regular over \(F\) it extends in turn to \(L(b)\) fixing \(L\). Denote by \(d_n\in H^1(G_{FK},\mu_n)\) the pullback by \(s|_{G_{FK}}\) and set
+\[
+             c_n=\operatorname{Cor}_{FK/K} d_n
+                      \in H^1(G_K,\mu_n)=K^\times/K^{\times n}.
+ \tag{15}
+\]
+These classes are compatible for divisibility of \(n\). In multiplicative notation \(c(d_n)=d_n^{-1}\). Indeed restriction identifies the absolute groups of \(L(b)\) and \(FK\) equivariantly up to inner automorphisms, by lifting \(c\) from \(G_F\) via \(s\). Kummer theory is equivariant, and \(c(z)=z^{-1}\). By naturality of corestriction we have \(c(c_n)=c_n^{-1}\), where the outer action on the left is now the nonidentity automorphism of \(K\). This assertion uses no local evaluation.
+
+Let \(\mathfrak p\) be a finite prime of \(K\) above \(p\). The valuations of (15) modulo \(n\) form an element \(m_{\mathfrak p}\) of \(\widehat{\mathbb Z}\). At a nonsplit prime, including the ramified prime, conjugation fixes \(\mathfrak p\), so \(2m_{\mathfrak p}=0\) and \(m_{\mathfrak p}=0\). This remains true when some local input is exactly a zero or pole of \(z\).
+
+Whenever all local inputs over \(\mathfrak p\) avoid the two values, Lemma 2.3 on their complement, followed by the local decomposition formula for corestriction, gives
+\[
+ c_n|_{K_{\mathfrak p}}=
+ \prod_{w\mid\mathfrak p}N_{(FK)_w/K_{\mathfrak p}}
+         \left(\frac{y_{v(w)}-b}{y_{v(w)}+b}\right)
+                         \pmod{K_{\mathfrak p}^{\times n}} .
+ \tag{16}
+\]
+Here \(v(w)\) is the place below \(w\) on \(F\), \(y_v=x_v+a\), and the fraction at infinity is \(1\). Equivalently use Kummer theory, where corestriction is the norm, and decompose \(FK\otimes_K K_{\mathfrak p}\) into its field factors. In applying Lemma 2.3 use the common original place on \(L\) and all indicated extensions by constants.
+
+At every split \(p\) the formula applies by Proposition 8.1, making \(m_{\mathfrak p}\) an ordinary integer. It is zero outside a finite set by (12), since away from \(2,19\) the two homogeneous linear factors have distinct reductions. This proves integrality and finite support of the full valuation vector. The exceptional sets may depend on \(a\).
+
+The field \(K\) has class number one. The Minkowski bound \((2/\pi)\sqrt{19}\) is less than three, and 2 is inert. Its units form a finite group, as the complex absolute value of a unit is one and \(\mathcal O_K\) is a lattice. With valuations normalized to have value group \(\mathbb Z\), the divisor \(\sum_{\mathfrak p}m_{\mathfrak p}[\mathfrak p]\) on the finite primes therefore equals the divisor of some \(a_*\in K^\times\). For each \(n\) take an ordinary representative of \(c_n/a_*\). Its finite divisor is an \(n\)-multiple by the valuation computation. Divide by the \(n\)-th power of a generator for the divided fractional ideal. What remains is a unit. The natural map
+\[
+           \mathcal O_K^\times/(\mathcal O_K^\times)^n
+                            \longrightarrow K^\times/K^{\times n}
+\]
+is injective since a root in \(K\) of a unit is a unit. Hence the units so obtained are compatible modulo powers. A single unit realizes them all, by taking indices divisible by the exponent of the finite group. Thus some \(z_a\in K^\times\) represents every \(c_n\).
+
+For a nonarchimedean local field the intersection of the subgroups of \(n\)-th powers over all \(n\) is trivial. Valuation reduces this to units, and any finite quotient of the profinite units is killed by an appropriate power. Thus wherever (16) applies its right side before reduction is exactly the image of \(z_a\).
+
+\subsection{Interpolation over the rationals}
+
+Fix a rational basis \(e_1=1,\ldots,e_n\) of \(F\) and write \(a(A)=\sum_i e_i A_i\) for \(A\in\mathbb Q^n\). For each rational prime \(p\) work with either embedding \(\sigma:K\to\overline{\mathbb Q}_p\), denoting images of elements of \(K\) by the same letters in (17). For each embedding \(\tau:F\to\overline{\mathbb Q}_p\) write \(x_\tau\) for the image of \(x_v\) under the induced embedding of the completion at the corresponding place \(v\). Set \(L_\tau(A)=\sum_i\tau(e_i)A_i\). By disjointness, extensions to \(FK\) of the chosen embedding of \(K\) correspond to \emph{all} the embeddings of \(F\). Thus (16) gives
+\[
+ z_{a(A)}=
+ \prod_{\tau:\,x_\tau\ne\infty}
+       \frac{L_\tau(A)+x_\tau-b}{L_\tau(A)+x_\tau+b}.
+ \tag{17}
+\]
+This holds at each chosen embedding for all but finitely many rational tuples \(A\). Besides the finite list in \S{}4.3, for a fixed prime only the equations \(L_\tau(A)=-x_\tau\pm b\) with finite \(x_\tau\) can intervene. Each has at most one solution on \(\mathbb Q^n\) since \(\tau\) is injective on \(F\).
+
+All these rational functions are the scalar extensions of one element of \(K(A_1,\ldots,A_n)\). To see this for one embedding, impose \(P(A)=z_{a(A)}Q(A)\) on all the valid rational tuples, on pairs of polynomials of total degrees at most \(n\). These are linear equations over \(K\) and a finite subset gives the same kernel by finite dimensionality. After extending scalars there is a nonzero solution by (17), hence there is one over \(K\). Its denominator cannot vanish identically since a cofinite subset of \(\mathbb Q^n\) is Zariski dense. The ratio equals (17) by clearing denominators and density. For either embedding \(\sigma'\) at any \(p'\), write \(P_{p'}/Q_{p'}\) for (17) there and \(S_p,S_{p'}\) for the two cofinite sets of valid tuples. On \(S_p\cap S_{p'}\) we have \(\sigma'(P(A))Q_{p'}(A)=P_{p'}(A)\sigma'(Q(A))\), since both pairs satisfy the equations for \(z_{a(A)}\). This is a polynomial identity by density.
+
+There is no cancellation in (17). All linear factors are monic in \(A_1\), distinct embeddings give distinct linear parts, and \(2b\ne0\). The coprime numerator and denominator normalized to be monic in \(A_1\) consequently agree with the indicated products at every embedding. Here coprime polynomials over \(K\) remain coprime over the extension, as can be checked in one variable over the fraction field of the other variables together with their contents.
+
+The set of linear parts present in the normalized numerator is stable under \(G_K\). Indeed the numerator is defined over \(K\) and splits into monic linear factors over \(\bar K\), since a factorization over an algebraically closed extension is a finite system of polynomial equations solvable already over \(\bar K\). As \(F\otimes_{\mathbb Q}K=FK\) is a field, \(G_K\) acts transitively on the embeddings of \(F\). Thus either the set is empty and every local value is infinity, or the set is full at every prime.
+
+In the latter case add \(b\) to the constant coefficient of the numerator factor for each linear part. The resulting tuple is \(G_K\)-equivariant. By Galois descent for the product decomposition of \(F\otimes_{\mathbb Q}\bar K\) it represents a unique \(\xi\in FK\). At every \(p\) it reproduces the entire tuple \(x_\tau\). Fix one \(p\) and one \(\tau\). For the two embeddings \(\sigma_1,\sigma_2\) of \(K\) write \(\psi_1=(\tau,\sigma_1)\) and \(\psi_2=(\tau,\sigma_2)=\psi_1\circ c\) on \(FK\). Since \(x_\tau\) was defined without reference to \(K\), we have \(\psi_1(c(\xi))=\psi_2(\xi)=x_\tau=\psi_1(\xi)\). Injectivity gives \(c(\xi)=\xi\), so \(\xi\in F\). Its value in every \(F_v\) is \(x_v\). This proves the required simultaneous rationality.
+
+\section{The valuation and the section}
+
+\begin{proof}[Proof of Theorem C]
+Restricting any one of the places of Lemma 2.3 to its values, now in \(F\cup\{\infty\}\) by \S{}9.2 for every element, gives an \(F\)-place of \(L\). It has residue field exactly \(F\). Its valuation is henselian. In fact choose a prolongation to \(\Omega\). Its restriction to \(\bar F\) is trivial and identifies \(\bar F\) with the residue field upstairs, since the residue extension is algebraic and \(\bar F\) is algebraically closed. The decomposition group maps onto \(G_F\). One can also see surjectivity by observing that on \(LM\), for finite Galois \(M/F\), every prolongation has residue degree at least \([M:F]=[LM:L]\), hence is unique. Transitivity on prolongations over \(LM\) then gives surjectivity at each finite level, and compactness gives the assertion. Since restriction is an isomorphism, the decomposition group is all of \(G_L\).
+
+For each \(n\) restriction on Kummer classes is an isomorphism \(F^\times/F^{\times n}\simeq L^\times/L^{\times n}\). Thus every value is divisible by \(n\), since constants have value zero. Two different \(F\)-places would take different values on some element of \(L\). Applying a fractional linear transformation over \(F\) sends those two values to \(1\) and a nonsquare in \(F^\times\). Yet the transformed element is a constant times a square, and at both places this square comes from a unit. This contradiction gives uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem B]
+Necessity follows from Proposition 2.2 and Theorem C. Conversely for a henselian valuation as stated, every finite separable residue extension lifts unramified. There is no wild ramification or defect in residue characteristic zero, and no finite ramification index greater than one is possible for a divisible value group. Indeed if a positive multiple of an element upstairs is in the original group, divide there and use torsion-freeness. Thus every finite extension is unramified and reduction identifies the absolute groups. This includes the trivial valuation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+Let \(L\) be the fixed field in (1) of the image of the section. Restriction identifies \(G_L\) with \(G_F\). The place from Theorem C restricts nontrivially to \(F(X)\) since this field cannot embed over \(F\) into \(F\). On the smooth proper curve its centre is a unique \(F\)-point and the restricted ring is the corresponding discrete valuation ring. Henselianity makes its prolongation to \(\Omega\) invariant under the image of the section.
+
+If that image lies in a decomposition group at any rational point, the corresponding place on \(\Omega\) restricts on \(L\) to an \(F\)-place. Indeed the residue field upstairs is identified with \(\bar F\) via constants, and the image of the section acts on it as the full \(G_F\). Uniqueness in C therefore gives the same centre.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{BLGGT}
+
+\addvspace{\medskipamount}\item[] \textit{Proof inputs and published background}
+
+\bibitem[BG]{BG} S. Baba and H. Granath, Genus 2 curves with quaternionic multiplication, \emph{Canad. J. Math.} \textbf{60} (2008), 734--757. The generic moduli and Mestre conic are in \S{}\S{}2--3. The geometric computations needed from the examples on pp. 743--744 are given in \S{}\S{}3.3--3.4 above.
+
+\bibitem[BLGGT]{BLGGT} T. Barnet-Lamb, T. Gee, D. Geraghty and R. Taylor, Potential automorphy and change of weight, \emph{Ann. of Math.} \textbf{179} (2014), 501--609.
+
+\bibitem[BMS]{BMS} B. Bhatt, M. Morrow and P. Scholze, Integral \(p\)-adic Hodge theory, \emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{128} (2018), 219--397, DOI 10.1007/s10240-019-00102-z. Theorem 1.1(i).
+
+\bibitem[CO]{CO} C.-L. Chai and F. Oort, Moduli of abelian varieties and \(p\)-divisible groups, \emph{Clay Mathematics Proceedings} \textbf{8} (2009), 441--536, \S{}\S{}1.1, 1.16, 3.8.
+
+\bibitem[Ca]{Ca} H. Carayol, Sur les repr\'esentations \(l\)-adiques associ\'ees aux formes modulaires de Hilbert, \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{19} (1986), 409--468.
+
+\bibitem[Da]{Da} H. Darmon, Rigid local systems, Hilbert modular forms, and Fermat's last theorem, \emph{Duke Math. J.} \textbf{102} (2000), 413--449. Theorem 2.3 and its proof.
+
+\bibitem[EGA]{EGA} A. Grothendieck, with J. Dieudonn\'e, \'El\'ements de g\'eom\'etrie alg\'ebrique III, \'Etude cohomologique des faisceaux coh\'erents, premi\`ere partie, \emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{11} (1961), 5--167. Theorem 5.4.1 and Scholie 5.4.2.
+
+\bibitem[Fa]{Fa} G. Faltings, Complements, Chapter VI of G. Faltings, G. W\"ustholz et al., \emph{Rational Points}, Seminar Bonn/Wuppertal 1983/84, 2nd ed., Aspects of Mathematics E6, Vieweg, 1986. Theorem 1 and Corollary on p. 211.
+
+\bibitem[Gr]{Gr} A. Grothendieck, Techniques de construction et th\'eor\`emes d'existence en g\'eom\'etrie alg\'ebrique IV, Les sch\'emas de Hilbert, \emph{S\'eminaire Bourbaki} (1961), Exp. 221, 249--276, \S{}\S{}3--4.
+
+\bibitem[GS]{GS} P. Gille and T. Szamuely, \emph{Central Simple Algebras and Galois Cohomology}, Cambridge Studies in Advanced Mathematics \textbf{101}, Cambridge University Press, 2006. \S{}\S{}1.1--1.3, 2.4 (Theorem 2.4.3 on forms of matrix algebras), 4.7 (Proposition 4.7.1), 5.2, 5.4, 7.1 and 7.5.
+
+\bibitem[Il]{Il} L. Illusie, Grothendieck and vanishing cycles, \emph{Ann. Fac. Sci. Toulouse Math.} \textbf{30} (2021), 83--115. Theorem 3.2.
+
+\bibitem[Ka]{Ka} N. Katz, Serre--Tate local moduli, Expos\'e Vbis in \emph{Surfaces alg\'ebriques}, Lecture Notes in Math. \textbf{868}, Springer, 1981, pp. 138--202, Theorem 1.2.1.
+
+\bibitem[Koe]{Koe} J. Koenigsmann, On the `Section Conjecture' in anabelian geometry, \emph{J. Reine Angew. Math.} \textbf{588} (2005), 221--235. We use the numbering of the author version, Facts 2.1 and 2.2.
+
+\bibitem[Mi]{Mi} J. S. Milne, Abelian varieties, Chapter V of \emph{Arithmetic Geometry} (1986), 103--150, especially Corollary 2.2, Propositions 12.9 and 17.2, and Theorems 13.3 and 17.3.
+
+\bibitem[MS]{MS} A. Malmendier and T. Shaska, A universal genus-two curve from Siegel modular forms, \emph{SIGMA} \textbf{13} (2017), 089, 17 pp. \S{}2.3 on the even invariants of a binary sextic and the weighted moduli criterion.
+
+\bibitem[Ser]{Ser} J.-P. Serre, \emph{Abelian \(\ell\)-adic Representations and Elliptic Curves}, McGill University Lecture Notes, Addison-Wesley reprint (copyright 1989, original edition 1968), Chapter III.
+
+\bibitem[ST]{ST} J.-P. Serre and J. Tate, Good reduction of abelian varieties, \emph{Ann. of Math.} (2) \textbf{88} (1968), 492--517. Theorem 1.
+
+\bibitem[Ta]{Ta} R. Taylor, Remarks on a conjecture of Fontaine and Mazur, \emph{J. Inst. Math. Jussieu} \textbf{1} (2002), 125--143. See the proof of Corollary 2.4 in the author version.
+
+\bibitem[Ta66]{Ta66} J. Tate, Endomorphisms of abelian varieties over finite fields, \emph{Invent. Math.} \textbf{2} (1966), 134--144. Main Theorem and Theorem 1.
+
+\bibitem[Ta67]{Ta67} J. Tate, \(p\)-divisible groups, in \emph{Proceedings of a Conference on Local Fields}, ed. T. A. Springer, Springer-Verlag, 1967, 158--183, \S{}4.
+
+\bibitem[U]{U} K. Uchida, Isomorphisms of Galois groups, \emph{J. Math. Soc. Japan} \textbf{28} (1976), no. 4, 617--620. Theorem.
+
+\addvspace{\medskipamount}\item[] \textit{Historical context and comparison}
+
+\bibitem[Ste]{Ste} B. Steklov, A \(\mathrm{GL}_2\)-characterization of the birational section conjecture over \(\mathbb Q\), arXiv:2612.15698v1, \S{}\S{}3--5.
+
+\bibitem[Sti]{Sti} J. Stix, On the birational section conjecture with local conditions, author version 1203.3236v3 (2015), \S{}\S{}2--3.
+
+\end{thebibliography}
+
+\end{document}
