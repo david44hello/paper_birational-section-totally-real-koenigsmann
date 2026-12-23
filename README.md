@@ -1,10 +1,11 @@
 # Birational Section and Koenigsmann Conjectures Proved over Every Totally Real Number Field
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)  
-**Zenodo Concept DOI:** [10.5281/zenodo.25320654](https://doi.org/10.5281/zenodo.25320654)
-
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Birational Section and Koenigsmann Conjectures Proved over Every Totally Real Number Field*.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/BSQUU.CAHTQ  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25562913  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25320654  
+**Hexagon:** https://hexagonmath.org/2612.03350  
 
 ## Summary
 
@@ -12,28 +13,14 @@ We prove the birational section conjecture over every totally real number field 
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/birational_section_totally_real_koenigsmann_v1.pdf` | Frozen `v1` manuscript PDF (22 pages) |
-| `paper/birational_section_totally_real_koenigsmann.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`SectionConjecture`, `27` unconditional `PROVED` + `4` conditional `PROVED GIVEN` + `1` non-vacuity witness = `32` mapped declarations across `17` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/birational_section_totally_real_koenigsmann_v2.pdf` — Frozen `v2` manuscript PDF (22 pages).
+- `paper/birational_section_totally_real_koenigsmann_v2.tex` — Standalone public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1`](https://github.com/david44hello/paper_birational-section-totally-real-koenigsmann/tree/v1/lean), Apache License 2.0).
+- Earlier release: tag [`v1`](https://github.com/david44hello/paper_birational-section-totally-real-koenigsmann/tree/v1).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`27` unconditional `PROVED` + `4` conditional `PROVED GIVEN` + `1` witness = `32` mapped declarations, `0` custom axioms; Theorems A and B and existence of the place in Theorem C kept in paper):** Key algebraic steps of the proofs are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) and checked with `lake comparator` using `nanoda 0.4.32`, including uniqueness, value-group divisibility, and henselianity of a given place from the hypothesis of Theorem C, the explicit algebra of Section 3, and steps in Sections 2, 4, 5, 7, 9, and 10 (with Section 9.2 assuming norm identity `(17)` and Section 9.1 common representative assuming its valuation data). See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
-
-## How to Verify
-
-From the repository root:
-
-```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && bash scripts/check.sh)
-```
-
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
+Lean 4 source: https://github.com/david44hello/paper_birational-section-totally-real-koenigsmann/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). 28 of 32 checked statements are proved unconditionally (henselianity, power-class surjectivity, value-group divisibility, and uniqueness of a given place from the restriction hypothesis of Theorem C, the explicit quaternion, interpolant, discriminant, and invariant calculations of Section 3, and elementary algebraic steps in Sections 2, 4, 5, 7, 9, and 10 including the value-group step in Theorem B and the identity-place consistency witness), and 4 (standalone divisibility and uniqueness lemmas for Theorem C, the common-representative lemma in Section 9.1, and simultaneous rationality in Section 9.2) are proved from power-class surjectivity hypotheses, the valuation data of Section 9.1, and norm identity 17, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems A and B, existence of the place in Theorem C, Galois theory of henselian valued fields, potential automorphy, Shimura curves, abelian varieties, Serre–Tate theory, and the unformalized derivations of Sections 2–9 are not formalized as stated.
 
 ## License
 

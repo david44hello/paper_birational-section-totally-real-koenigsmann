@@ -26,13 +26,15 @@
 \subjclass[2020]{Primary 14H30, 12E30; Secondary 11R32, 12J10, 14G05, 11F80, 11G18}
 \keywords{Birational section conjecture, anabelian geometry, absolute Galois groups, Koenigsmann's conjecture, henselian valuations, totally real number fields, Shimura curves, potential automorphy}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25320655}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/BSQUU.CAHTQ}{mathpreprints.org/BSQUU.CAHTQ}
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -41,9 +43,17 @@ We prove the birational section conjecture over every totally real number field.
 
 More generally, we characterize all fields with the absolute Galois group of a given totally real number field \(F\). A field has absolute Galois group isomorphic to that of \(F\) if and only if it admits a possibly trivial henselian valuation with divisible value group and residue field isomorphic to \(F\). This includes Koenigsmann's conjecture for the rational numbers. There is no finite generation hypothesis on the field being characterized.
 
-We arrange a supercuspidal local representation by prescribing inertia at an elliptic point of a compact Shimura curve. Descent along a decomposition group retains this place after potential automorphy and gives an abelian variety even in even degree. A norm to an imaginary quadratic field removes the primes where the complex multiplication test would be supersingular. Varying translations then recovers all the local coordinates from these norms. Key algebraic steps of the proofs are verified in Lean.\footnotemark
+We arrange a supercuspidal local representation by prescribing inertia at an elliptic point of a compact Shimura curve. Descent along a decomposition group retains this place after potential automorphy and gives an abelian variety even in even degree. A norm to an imaginary quadratic field removes the primes where the complex multiplication test would be supersingular. Varying translations then recovers all the local coordinates from these norms.\footnotemark[2]
 \end{abstract}
-\footnotetext{Lean's library does not yet contain the Galois theory of henselian valued fields, potential automorphy, Shimura curves or abelian varieties, so Theorems A and B and the existence of the place in Theorem C are not formalized. For a given place, its uniqueness, the divisibility of its value group and its henselianity are verified in Lean 4 from the hypothesis of Theorem C, together with the explicit algebra of Section 3 and further steps in Sections 2, 4, 5, 7, 9 and 10, including the value-group argument in the proof of Theorem B. The step in Section 9.2 assumes the norm identity (17), and the common representative in Section 9.1 assumes its valuation data. Checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_birational-section-totally-real-koenigsmann/tree/v1/lean}}
+{\renewcommand{\footnotesize}{\fontsize{6.0}{6.9}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_birational-section-totally-real-koenigsmann/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-17, 08:36 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25320655}{doi:10.5281/zenodo.25320655} (latest \href{https://doi.org/10.5281/zenodo.25320654}{25320654}) $\cdot$ \href{https://github.com/david44hello/paper_birational-section-totally-real-koenigsmann/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.03350}{Hexagon 2612.03350}
+\item \textbf{2026-12-23, 11:30 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25562913}{doi:10.5281/zenodo.25562913} $\cdot$ \href{https://github.com/david44hello/paper_birational-section-totally-real-koenigsmann/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_birational-section-totally-real-koenigsmann/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 28 of 32 checked statements are proved unconditionally (henselianity, power-class surjectivity, value-group divisibility, and uniqueness of a given place from the restriction hypothesis of~Theorem~C, the explicit quaternion, interpolant, discriminant, and invariant calculations of~Section~3, and elementary algebraic steps in~Sections~2, 4, 5, 7, 9, and~10 including the value-group step in~Theorem~B and the identity-place consistency witness), and 4 (standalone divisibility and uniqueness lemmas for~Theorem~C, the common-representative lemma in~Section~9.1, and simultaneous rationality in~Section~9.2) are proved from power-class surjectivity hypotheses, the valuation data of~Section~9.1, and norm identity~17, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~A and~B, existence of the place in~Theorem~C, Galois theory of henselian valued fields, potential automorphy, Shimura curves, abelian varieties, Serre--Tate theory, and the unformalized derivations of~Sections~2--9 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \newpage
 \setcounter{tocdepth}{1}
@@ -676,7 +686,7 @@ If that image lies in a decomposition group at any rational point, the correspon
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{BLGGT}
 
