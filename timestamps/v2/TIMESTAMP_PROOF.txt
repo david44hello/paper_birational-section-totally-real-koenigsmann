@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 11:34:43 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 6a59d68ca4853604f13e173aee5e4645c96c47584bfa235da3e4d9402c4e8f6f
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 11:34:42 UTC (signed by DigiCert, serial 0xDA4FFA158EFA9E6D8A64A88101B5C6BD; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 11:34 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC (block hash 00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 6a59d68ca4853604f13e173aee5e4645c96c47584bfa235da3e4d9402c4e8f6f) at 2026-12-23 11:34:42 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): birational_section_totally_real_koenigsmann_v2_frozen.pdf.tsr certifies birational_section_totally_real_koenigsmann_v2_frozen.pdf (SHA-256 80e9d263cabf601b84c28dab1233d903ab80cb6b25fa34549dd012e1660707b1) at 2026-12-23 11:34:42 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 6a59d68ca4853604f13e173aee5e4645c96c47584bfa235da3e4d9402c4e8f6f) — Pending Bitcoin confirmation — submitted 2026-12-23 11:34 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): birational_section_totally_real_koenigsmann_v2_frozen.pdf.ots certifies birational_section_totally_real_koenigsmann_v2_frozen.pdf (SHA-256 80e9d263cabf601b84c28dab1233d903ab80cb6b25fa34549dd012e1660707b1) — Pending Bitcoin confirmation — submitted 2026-12-23 11:34 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 6a59d68ca4853604f13e173aee5e4645c96c47584bfa235da3e4d9402c4e8f6f) — Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC (block 00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639).
+- OpenTimestamps (.ots): birational_section_totally_real_koenigsmann_v2_frozen.pdf.ots certifies birational_section_totally_real_koenigsmann_v2_frozen.pdf (SHA-256 80e9d263cabf601b84c28dab1233d903ab80cb6b25fa34549dd012e1660707b1) — Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC (block 00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
